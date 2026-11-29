@@ -14,6 +14,7 @@
 </p>
 
 <p align="center">
+  <a href="https://traintimer.shibabox.eu/">Live demo</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#trains-and-routes">Trains and routes</a> ·
   <a href="docs/README.md">User guide</a> ·
@@ -36,15 +37,16 @@ Open `http://localhost:8000/`. To deploy, serve `index.html`, `assets/`, and `sr
 - **Sprints** alternate focus legs and breaks. The train rests at a platform during each break.
 - **Depart again** starts a fresh countdown from the platform you reached. **Reset** returns the train to the original station.
 - **Scene settings** let you choose the train, route, season, weather, and day/night lighting. The app remembers these choices in your browser and honors your reduced-motion setting.
+- The controls follow your system's light or dark preference. Use the language button in the upper right to switch between English and German.
 
 ## Trains and routes
 
 | Train | Scenery speed |
 | --- | ---: |
-| Steam locomotive and coaches | 1× |
-| S-Bahn BR 423 | 2× |
-| Classic electric locomotive and coaches | 3× |
-| ICE 3 | 6× |
+| Steam Train | 1× |
+| Regional Train | 2× |
+| Classic Electric | 3× |
+| Bullet Train | 6× |
 
 Ride through **windmill country**, an **alpine valley**, or a **city viaduct**. Each route is a hand-drawn SVG scene with layers that scroll at different speeds. Rain and night light the train windows, and wind turbines turn as the countryside passes. [Vehicle design review](docs/design/vehicle-review.svg) · [Landscape design notes](docs/design/landscapes.md)
 
