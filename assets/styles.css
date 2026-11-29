@@ -150,8 +150,8 @@ h2 { font-size: 1.14rem; font-weight: 730; letter-spacing: -.03em; }
   --ridge: #9eb9c5;
   --middle: #a5b8c2;
   --shade: #718890;
-  --mast-frame: #829aa8;
-  --mast-marker: #a29597;
+  --mast-frame: var(--middle);
+  --mast-marker: var(--middle);
   --station-wall: #dad2c3;
   --bridge-face: #a77a66;
   --bridge-shadow: #886655;
@@ -265,16 +265,6 @@ h2 { font-size: 1.14rem; font-weight: 730; letter-spacing: -.03em; }
   --bridge-cap: #697078;
   --beacon-opacity: 1;
   --fog-color: #5a7384;
-}
-
-.scene[data-landscape="city"][data-time="dusk"] {
-  --mast-frame: #737f8f;
-  --mast-marker: #90838b;
-}
-
-.scene[data-landscape="city"][data-time="night"] {
-  --mast-frame: #536e7d;
-  --mast-marker: #746873;
 }
 
 .scene[data-time="dusk"][data-season="autumn"]:where(:not([data-landscape="city"])) {
@@ -641,7 +631,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .distance, .ridge, .middle, .near, .ground, .shade, .field-light, .field-warm,
 .tree, .tree-shadow, .conifer-leaves, .conifer-shadow, .snowcap, .water, .turbine, .station-wall, .station-roof,
 .station-glass, .station-platform, .platform-edge, .station-light, .track-bed,
-.track-dark, .track-top, .street, .street-wall, .street-roof, .city-glass,
+.track-dark, .track-top, .street, .street-wall, .street-roof, .city-glass, .mast-frame, .mast-marker,
 .bridge-face, .bridge-shadow, .bridge-detail, .bridge-cap { transition: fill 1.2s ease; }
 .beacon {
   fill: #ff967a;
