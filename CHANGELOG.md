@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Added
+
+- The interface follows the system light or dark preference independently of scene lighting.
+- A language switch offers English and German and remembers the selected language.
+
+### Changed
+
+- The scene menu uses generic train names.
+
 ## 0.1.0
 
 Initial versioned baseline.

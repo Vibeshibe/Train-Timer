@@ -2,8 +2,11 @@ const get = (id) => document.getElementById(id);
 
 const form = get("timer-form");
 const timerMenu = get("timer-menu");
+const timerDock = document.querySelector(".timer-dock");
 const fullscreenToggle = get("fullscreen-toggle");
+const languageToggle = get("language-toggle");
 const work = get("work-minutes");
+const workLabel = get("work-label");
 const rest = get("break-minutes");
 const rounds = get("rounds");
 const action = get("timer-action");
@@ -39,35 +42,29 @@ const scene = new JourneyScene(get("scene"), sceneLabels, () => {
   redraw();
 });
 
-const actions = {
-  ready: "Depart",
-  running: "Pause",
-  paused: "Resume",
-  complete: "Depart again",
-};
-
-const statusLabels = {
-  ready: "Ready",
-  paused: "Paused",
-  complete: "Complete",
-};
+new ResizeObserver(() => {
+  timerDock.parentElement.style.setProperty("--menu-clearance", `${timerDock.offsetHeight + 14}px`);
+}).observe(timerDock);
 
 function render(snapshot) {
   const { status, phase, remainingMs } = snapshot;
+  const strings = currentText();
   const atBreak = phase.kind === "break";
-  const phaseMessage = mode === "sprints" ? `${atBreak ? "Break" : "Focus"} · Round ${phase.round} of ${rounds.value}`
-    : "Focus leg";
+  const phaseMessage = mode === "sprints"
+    ? strings.roundLabel(atBreak ? strings.break : strings.focus, phase.round, rounds.value)
+    : strings.focusLeg;
 
   updateText(countdown, formatCountdown(remainingMs));
-  updateText(timerStatus, statusLabels[status] ?? (atBreak ? "At the platform" : "On the move"));
-  updateText(phaseLabel, status === "complete" ? "Journey complete"
-    : status === "ready" && mode === "single" ? "Ready to depart" : phaseMessage);
+  updateText(timerStatus, strings.status[status] ?? (atBreak ? strings.atPlatform : strings.onTheMove));
+  updateText(phaseLabel, status === "complete" ? strings.journeyComplete
+    : status === "ready" && mode === "single" ? strings.readyToDepart : phaseMessage);
+  updateText(action, strings.action[status]);
+  updateText(workLabel, mode === "single" ? strings.duration : strings.focus);
 
   if (status !== previousStatus) {
     const locked = status === "running" || status === "paused";
     for (const button of modeButtons) button.disabled = locked;
     durationFields.disabled = locked;
-    action.textContent = actions[status];
     previousStatus = status;
   }
   scene.render(snapshot, timer.schedule.phases[0].endMs);
@@ -93,7 +90,6 @@ function applyMode() {
   for (const button of modeButtons) button.setAttribute("aria-pressed", button.dataset.mode === mode);
   const single = mode === "single";
   get("sprint-fields").hidden = single;
-  get("work-label").textContent = single ? "Duration" : "Focus";
   rest.disabled = single;
   rounds.disabled = single;
   work.value = workByMode[mode];
@@ -182,6 +178,11 @@ for (const control of [...sceneFields, ...trainOptions]) {
   control.addEventListener("change", applySceneSettings);
 }
 
+languageToggle.addEventListener("click", () => {
+  toggleInterfaceLanguage();
+  redraw();
+});
+
 fullscreenToggle.hidden = !document.fullscreenEnabled;
 fullscreenToggle.addEventListener("click", async () => {
   try {
@@ -204,6 +205,7 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden) redraw();
 });
 
+setInterfaceLanguage(restoreInterfaceLanguage());
 applyMode();
 restoreSceneSettings();
 applySceneSettings();

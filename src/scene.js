@@ -8,9 +8,6 @@ const vehicles = {
   "br-423": { width: 486, lengthScale: 1.12, lampX: 481, lampY: 73.5, sway: .8, speed: 2 },
 };
 
-const daylightLabels = { day: "Daylight", dusk: "Dusk", night: "Night", dawn: "Dawn" };
-const weatherLabels = { clear: "", rain: "Rain", snow: "Snow", fog: "Fog" };
-
 function timeOfDay(lighting, progress) {
   if (lighting !== "cycle") return lighting;
   if (progress < .28 || progress >= .96) return "day";
@@ -161,8 +158,8 @@ class JourneyScene {
     const daylight = timeOfDay(lighting, progress);
     const palette = daylight === "dawn" ? "dusk" : daylight;
     if (this.element.dataset.time !== palette) this.element.dataset.time = palette;
-    const weatherLabel = weatherLabels[weather];
-    const lightDescription = weatherLabel ? `${daylightLabels[daylight]} · ${weatherLabel}` : daylightLabels[daylight];
+    const strings = currentText();
+    const lightDescription = weather === "clear" ? strings[daylight] : `${strings[daylight]} · ${strings[weather]}`;
     if (this.lightingLabel.textContent !== lightDescription) this.lightingLabel.textContent = lightDescription;
     this.progressBar.style.width = `${(progress * 100).toFixed(2)}%`;
   }

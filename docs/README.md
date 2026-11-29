@@ -16,8 +16,10 @@ Use **Depart**, **Pause** and **Resume** to control the journey. **Depart again*
 
 ## Change the scene
 
+Use **DE** or **EN** in the upper right to switch the interface language. The browser remembers your choice. The controls follow your system's light or dark preference, and **Light** sets the landscape lighting.
+
 Open **Scene** to choose a train, landscape, light, weather and season. Each train can run through windmill country, an alpine valley or a city viaduct. Set the light to fixed daylight, fixed night or a day and night cycle. The cycle follows the session from daylight through dusk and night to dawn. Rain and night give the train windows a warm glow and spread the headlight softly over the track. Night also lights the platforms and distant beacons. Scene choices are saved in the browser.
 
-The distant skyline stays fixed as the nearer terrain and track move at different speeds. Relative to steam, the BR 423 moves the scenery twice as fast, the classic electric three times as fast, and the ICE 3 six times as fast. Only the train body moves on its suspension, with the wheels held at rail height. Windmill blades turn as the turbines and radio masts pass by on the middle layer. With the system's reduced-motion setting on, the app leaves the scenery still and shows arrivals without parallax or suspension motion.
+The distant skyline stays fixed as the nearer terrain and track move at different speeds. Relative to the Steam Train, the Regional Train moves the scenery twice as fast, the Classic Electric three times as fast, and the Bullet Train six times as fast. Only the train body moves on its suspension, with the wheels held at rail height. Windmill blades turn as the turbines and radio masts pass by on the middle layer. With the system's reduced-motion setting on, the app leaves the scenery still and shows arrivals without parallax or suspension motion.
 
 [Vehicle design review](design/vehicle-review.svg) · [Landscape references](design/landscapes.md) · [Initial feasibility brief](feasibility.md)
