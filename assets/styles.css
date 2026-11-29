@@ -23,7 +23,7 @@ body { margin: 0; overflow: hidden; }
 button, input, select { font: inherit; }
 button, select, .vehicle-option { cursor: pointer; }
 button:disabled, input:disabled { cursor: default; }
-button:focus-visible, input:focus-visible, select:focus-visible {
+button:focus-visible, input:focus-visible, select:focus-visible, .repository-link:focus-visible {
   outline: 2px solid #328477;
   outline-offset: 3px;
 }
@@ -36,6 +36,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   --right: max(var(--edge), env(safe-area-inset-right));
   --left: max(var(--edge), env(safe-area-inset-left));
   --bottom: max(var(--edge), env(safe-area-inset-bottom));
+  --masthead-control-height: 44px;
   --dock-width: 744px;
   --menu-clearance: 131px;
 }
@@ -104,31 +105,28 @@ h2 { font-size: 1.14rem; font-weight: 730; letter-spacing: -.03em; }
 }
 .toolbar-button:hover, .toolbar-button[aria-pressed="true"] { background: var(--control-hover); }
 .icon-button { width: 44px; padding: 0; }
-.language-switch {
+.masthead-actions {
   position: fixed;
   z-index: 2;
   inset: var(--top) var(--right) auto auto;
-  display: grid;
+  display: flex;
+  gap: 6px;
+}
+.masthead-control {
+  display: inline-flex;
   align-items: center;
+  gap: 6px;
+  min-height: var(--masthead-control-height);
+  padding: 0 10px;
   border-radius: 11px;
   font-size: .88rem;
   font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
 }
-.language-switch:hover { background: var(--control-hover); }
-.language-switch select {
-  appearance: none;
-  min-height: 42px;
-  padding: 0 25px 0 34px;
-  border: 0;
-  border-radius: inherit;
-  color: inherit;
-  background: transparent;
-}
-.language-switch option { color: CanvasText; background: Canvas; }
-.language-switch svg { position: absolute; pointer-events: none; }
-.language-globe { inset-inline-start: 9px; }
-.language-chevron { inset-inline-end: 5px; }
-.toolbar-button svg, .close-button svg, .language-switch svg {
+.masthead-control:hover { background: var(--control-hover); }
+.masthead-control:focus-visible, .language-menu button:focus-visible { outline-color: var(--green); }
+.toolbar-button svg, .close-button svg, .masthead-control svg:not(.language-flag) {
   width: 18px;
   height: 18px;
   fill: none;
@@ -136,6 +134,40 @@ h2 { font-size: 1.14rem; font-weight: 730; letter-spacing: -.03em; }
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.language-flag {
+  flex: none;
+  width: 24px;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--control-border);
+}
+.language-menu {
+  inset: calc(var(--top) + var(--masthead-control-height) + 6px) var(--right) auto auto;
+  width: min(166px, calc(100% - var(--left) - var(--right)));
+  max-height: calc(100dvh - var(--top) - var(--masthead-control-height) - 6px - var(--bottom));
+  margin: 0;
+  padding: 5px;
+  border-radius: 11px;
+}
+.language-menu button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--ink);
+  background: transparent;
+  font-size: .88rem;
+}
+.language-menu button:hover { background: var(--control-hover); }
+.language-menu button[aria-pressed="true"] {
+  background: var(--control-selected);
+  font-weight: 700;
 }
 
 .journey { position: fixed; inset: 0; }
@@ -594,6 +626,10 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   .timer-dock { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; }
   .toolbar { grid-column: 1 / -1; }
   .toolbar-button:not(.icon-button) { flex: 1; }
+}
+
+@media (max-width: 480px) {
+  #language-current, .repository-link svg { display: none; }
 }
 
 @media (max-width: 430px) {

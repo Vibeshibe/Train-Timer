@@ -329,7 +329,17 @@ function setInterfaceLanguage(language) {
     }
   }
 
-  document.getElementById("language-select").value = language;
+  const label = document.getElementById("language-current");
+  for (const option of document.querySelectorAll("#language-menu [data-language]")) {
+    const selected = option.dataset.language === language;
+    option.setAttribute("aria-pressed", selected);
+    option.autofocus = selected;
+    if (selected) {
+      label.textContent = option.textContent.trim();
+      label.lang = language;
+    }
+  }
+  document.getElementById("language-flag-current").setAttribute("href", `#flag-${language}`);
   document.getElementById("language-control").hidden = false;
 }
 

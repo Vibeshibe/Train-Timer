@@ -4,7 +4,7 @@ const form = get("timer-form");
 const timerMenu = get("timer-menu");
 const timerDock = document.querySelector(".timer-dock");
 const fullscreenToggle = get("fullscreen-toggle");
-const languageSelect = get("language-select");
+const languageMenu = get("language-menu");
 const work = get("work-minutes");
 const workLabel = get("work-label");
 const rest = get("break-minutes");
@@ -275,8 +275,11 @@ for (const control of [...sceneFields, ...trainOptions]) {
 for (const field of Object.values(soundFields)) field.addEventListener("change", changeSoundSettings);
 document.addEventListener("click", () => sounds.unlock());
 
-languageSelect.addEventListener("change", () => {
-  saveInterfaceLanguage(languageSelect.value);
+languageMenu.addEventListener("click", (event) => {
+  const option = event.target.closest("button[data-language]");
+  if (!option) return;
+  saveInterfaceLanguage(option.dataset.language);
+  languageMenu.hidePopover();
   redraw();
 });
 
