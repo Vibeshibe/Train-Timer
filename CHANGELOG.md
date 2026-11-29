@@ -5,7 +5,10 @@
 ### Added
 
 - The interface follows the system light or dark preference independently of scene lighting.
-- A language switch offers English and German and remembers the selected language.
+- A language selector offers English, German, Polish, Ukrainian, and French.
+- Reloading the page restores the current timer, phase, and route position.
+- Optional station chimes and rolling train sounds, with independent mute controls.
+- App installation and offline support for the hosted timer.
 
 ### Changed
 

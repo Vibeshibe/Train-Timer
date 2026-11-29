@@ -29,7 +29,7 @@ Clone or download the repository and open `index.html` in your browser. To previ
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/`. To deploy, serve `index.html`, `assets/`, and `src/` together on any static host. [Run and hosting guide](docs/README.md)
+Open `http://localhost:8000/`. To deploy, serve `index.html`, `manifest.webmanifest`, `sw.js`, `assets/`, and `src/` together on a static host. [Run and hosting guide](docs/README.md)
 
 ## Take a journey
 
@@ -37,7 +37,9 @@ Open `http://localhost:8000/`. To deploy, serve `index.html`, `assets/`, and `sr
 - **Sprints** alternate focus legs and breaks. The train rests at a platform during each break.
 - **Depart again** starts a fresh countdown from the platform you reached. **Reset** returns the train to the original station.
 - **Scene settings** let you choose the train, route, season, weather, and day/night lighting. The app remembers these choices in your browser and honors your reduced-motion setting.
-- The controls follow your system's light or dark preference. Use the language button in the upper right to switch between English and German.
+- The controls follow your system's light or dark preference. The upper-right language selector offers English, German, Polish, Ukrainian, and French.
+- Refreshing restores the current journey. **Scene** lets you enable station chimes and train sounds independently.
+- Install the hosted app through **Scene** or your browser's install menu. The timer works offline after its first successful load and cache setup.
 
 ## Trains and routes
 
