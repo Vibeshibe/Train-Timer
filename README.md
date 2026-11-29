@@ -7,7 +7,7 @@
 <p align="center">A browser focus timer that takes you on a train journey.</p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-235247?style=flat-square"></a>
+  <a href="CHANGELOG.md"><img alt="Version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-235247?style=flat-square"></a>
   <a href="docs/README.md"><img alt="Hosting: static files" src="https://img.shields.io/badge/hosting-static%20files-537c65?style=flat-square"></a>
   <a href="docs/design/landscapes.md"><img alt="Artwork: hand-drawn SVG" src="https://img.shields.io/badge/artwork-hand--drawn%20SVG-a77a66?style=flat-square"></a>
   <a href="#versioning"><img alt="Conventional Commits" src="https://img.shields.io/badge/commits-conventional-536e7d?style=flat-square"></a>
@@ -54,7 +54,7 @@ Ride through **windmill country**, an **alpine valley**, or a **city viaduct**. 
 
 ## Versioning
 
-The release baseline is `0.1.0`. Use `type(scope): description` or `type: description` for every new commit. Commit messages describe each change and guide the version bump when those changes are released. [Semantic Versioning](https://semver.org/) · [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+Use `type(scope): description` or `type: description` for every new commit. Commit messages describe each change and guide the version bump when those changes are released. [Semantic Versioning](https://semver.org/) · [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
 
 | Change | Example commit | Release impact |
 | --- | --- | --- |

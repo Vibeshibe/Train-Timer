@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.0
+
 ### Added
 
 - The interface follows the system light or dark preference independently of scene lighting.
