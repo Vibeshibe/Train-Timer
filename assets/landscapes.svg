@@ -18,6 +18,9 @@
     .track-bed { fill: var(--track-bed, #8b8a75); }
     .track-dark { fill: var(--track-dark, #47615b); }
     .track-top { fill: var(--track-top, #d0d3bd); }
+    .distance, .middle, .near, .ground, .shade, .accent, .snowcap,
+    .turbine, .station-wall, .station-roof, .station-glass, .station-light,
+    .track-bed, .track-dark, .track-top { transition: fill 1.2s ease; }
     .beacon {
       fill: #ff967a;
       opacity: var(--beacon-opacity, 0);
@@ -29,6 +32,7 @@
       15%, 25% { opacity: var(--beacon-opacity, 0); }
     }
     @media (prefers-reduced-motion: reduce) {
+      * { transition: none; }
       .beacon { animation: none; }
     }
   </style>

@@ -145,6 +145,19 @@ h2 { font-size: 1.22rem; font-weight: 730; letter-spacing: -.038em; }
   --shade: #4e6a77;
 }
 
+.scene[data-time="night"][data-season="summer"]:where(:not([data-landscape="city"])) {
+  --middle: #435d60;
+  --near: #4a645f;
+  --ground: #3a5654;
+}
+
+.scene[data-time="night"][data-season="autumn"]:where(:not([data-landscape="city"])) {
+  --middle: #525c5c;
+  --near: #57605b;
+  --ground: #494f4b;
+  --accent: #9b855c;
+}
+
 .scene[data-time="night"], .scene[data-weather="rain"] {
   --train-window: #f6d487;
   --window-glow: drop-shadow(0 0 2px #efb84d68);
@@ -156,11 +169,13 @@ h2 { font-size: 1.22rem; font-weight: 730; letter-spacing: -.038em; }
 
 .scene-art { display: block; width: 100%; height: 100%; }
 .sky { fill: var(--sky); transition: fill 1.2s ease; }
-.sun { fill: var(--sun); transition: fill 1.2s ease; }
+.sun { fill: var(--sun); transition: fill 1.2s ease, opacity .8s ease; }
 .stars, .fog, .headlight-beam { opacity: 0; transition: opacity .8s ease; }
 .clouds { opacity: .68; transition: opacity .8s ease; }
-.scene[data-time="night"] .stars { opacity: .8; }
+.scene[data-time="night"][data-weather="clear"] .stars { opacity: .8; }
 .scene[data-time="night"] .clouds { opacity: .1; }
+.scene[data-time="night"]:not([data-weather="clear"]) .clouds { opacity: .2; }
+.scene:not([data-weather="clear"]) .sun { opacity: .38; }
 .scene[data-weather="fog"] .fog { opacity: .56; }
 .scene[data-weather="rain"] .headlight-beam { opacity: .21; }
 .scene[data-time="night"] .headlight-beam { opacity: .34; }
@@ -358,6 +373,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   .scene-pill { min-height: 32px; padding: 5px 8px; }
   .panel { padding-inline: 14px; }
   .vehicle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field > select { padding-inline: 8px 23px; background-position: right 8px center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

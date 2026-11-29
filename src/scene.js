@@ -2,10 +2,10 @@ const SCENE = { width: 1200, height: 420, railY: 309 };
 const TRAIN_RAIL_Y = 93;
 
 export const vehicles = {
-  "ice-3": { width: 637, lampX: 627, lampY: 74 },
-  "classic-electric": { width: 526, lampX: 522, lampY: 69 },
-  "steam-train": { width: 490, lampX: 480, lampY: 62 },
-  "br-423": { width: 486, lampX: 481, lampY: 73.5 },
+  "ice-3": { width: 637, lampX: 627, lampY: 74, sway: .65 },
+  "classic-electric": { width: 526, lampX: 522, lampY: 69, sway: .9 },
+  "steam-train": { width: 490, lampX: 480, lampY: 62, sway: 1.1 },
+  "br-423": { width: 486, lampX: 481, lampY: 73.5, sway: .8 },
 };
 
 export const landscapes = {
@@ -26,6 +26,7 @@ function timeOfDay(lighting, progress) {
 }
 
 function travelAlongLeg(progress, durationMs) {
+  // Integrating the acceleration curve keeps position and speed continuous across each ramp.
   const ramp = Math.min(.22, 9_000 / durationMs);
   const distance = Math.max(1380, durationMs * .046);
   const maxSpeed = distance / (1 - ramp);
@@ -148,10 +149,11 @@ export class JourneyScene {
   }
 
   renderSuspension(speed, distance) {
-    const sway = speed * (.57 * Math.sin(distance * .24) + .25 * Math.sin(distance * .63));
-    const tilt = speed * .11 * Math.sin(distance * .14);
-    const center = vehicles[this.settings.train].width / 2;
-    this.suspension.setAttribute("transform", `translate(0 ${sway.toFixed(2)}) rotate(${tilt.toFixed(3)} ${center} 81)`);
+    const { width, sway } = vehicles[this.settings.train];
+    const motion = speed * sway;
+    const bounce = motion * (.57 * Math.sin(distance * .24) + .25 * Math.sin(distance * .63));
+    const tilt = motion * .11 * Math.sin(distance * .14);
+    this.suspension.setAttribute("transform", `translate(0 ${bounce.toFixed(2)}) rotate(${tilt.toFixed(3)} ${width / 2} 81)`);
   }
 
   setText(element, value) {
