@@ -10,7 +10,7 @@
 - Optional station chimes and rolling train sounds, with independent mute controls.
 - App installation and offline support for the hosted timer.
 - An MIT license for the app code, original SVG artwork, and sound generator.
-- A GitHub link opens the project repository from the timer.
+- A GitHub button with the Font Awesome GitHub logo opens the project repository from the timer.
 
 ### Changed
 

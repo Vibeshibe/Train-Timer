@@ -68,3 +68,5 @@ Record user-facing changes under **Unreleased** in the changelog. When preparing
 ## License
 
 Train Timer's source code, original SVG artwork, and sound generator are available under the [MIT License](LICENSE).
+
+The [GitHub icon from Font Awesome Free 6.7.2](https://fontawesome.com/icons/github?f=brands&s=solid) by Fonticons, Inc. is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
