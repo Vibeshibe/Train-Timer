@@ -22,19 +22,6 @@
         <img class="brand-mark" src="./assets/icon.svg" alt="" width="32" height="32">
         <h1>Train Timer</h1>
       </div>
-      <div class="toolbar">
-        <button type="button" class="toolbar-button glass" popovertarget="timer-menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
-          Timer
-        </button>
-        <button type="button" class="toolbar-button glass" popovertarget="scene-menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M4 16l5-7 4 6 3-4 4 5M18 5h.01"/></svg>
-          Scene
-        </button>
-        <button type="button" class="toolbar-button glass icon-button" id="fullscreen-toggle" aria-label="Full screen" aria-pressed="false" title="Full screen" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9V5h4m6 0h4v4m0 6v4h-4m-6 0H5v-4"/></svg>
-        </button>
-      </div>
     </header>
 
     <section class="journey" aria-label="Train journey">
@@ -108,16 +95,22 @@
             </g>
           </g>
           <g id="platforms">
-            <g id="platform-current"><use href="#hills-station"/></g>
-            <g id="platform-next"><use href="#hills-station"/></g>
+            <g id="platform-current">
+              <use href="#city-station-foundation" hidden/>
+              <use href="#hills-station"/>
+            </g>
+            <g id="platform-next">
+              <use href="#city-station-foundation" hidden/>
+              <use href="#hills-station"/>
+            </g>
           </g>
           <use id="rail-top" href="#rails"/>
           <g id="train-position">
-            <g id="train-suspension">
+            <g class="train-body">
               <path id="headlight-beam" class="headlight-beam" fill="url(#headlight-glow)"/>
               <path class="steam-plume" d="M445 22Q438 14 419 13Q403 12 394 1Q385-10 363-9Q371-19 388-18Q408-18 417-4Q425 6 438 9Q450 12 453 22Z"/>
-              <use id="train" href="#ice-3"/>
             </g>
+            <use id="train" href="#ice-3"/>
           </g>
           <g class="fog-wisps" fill="url(#fog-wisp)">
             <ellipse class="fog-drift" cx="215" cy="312" rx="458" ry="67"/>
@@ -126,13 +119,6 @@
           <rect class="rain weather-particles" x="-230" y="-220" width="1730" height="860" fill="url(#rain-pattern)"/>
           <rect class="snow weather-particles" x="-230" y="-220" width="1730" height="860" fill="url(#snow-pattern)"/>
         </svg>
-        <div class="scene-overlays">
-          <div class="scene-pill">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5a6 6 0 0 0-6 6c0 4 6 10.7 6 10.7s6-6.7 6-10.7a6 6 0 0 0-6-6Zm0 8.3a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6Z" fill="currentColor"/></svg>
-            <span id="scene-location">Alderfield Station</span>
-          </div>
-          <span class="scene-pill scene-light" id="scene-light">Daylight</span>
-        </div>
       </div>
     </section>
 
@@ -147,6 +133,19 @@
         <button type="button" class="secondary reset" id="timer-reset" aria-label="Reset timer" title="Reset timer" disabled>
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6.3 6.3 0 1 1 .4 5.3M4 8V3.5M4 8h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Reset</span>
+        </button>
+      </div>
+      <div class="toolbar" role="group" aria-label="Settings and display">
+        <button type="button" class="toolbar-button" popovertarget="timer-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+          Timer
+        </button>
+        <button type="button" class="toolbar-button" popovertarget="scene-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M4 16l5-7 4 6 3-4 4 5M18 5h.01"/></svg>
+          Scene
+        </button>
+        <button type="button" class="toolbar-button icon-button" id="fullscreen-toggle" aria-label="Full screen" aria-pressed="false" title="Full screen" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9V5h4m6 0h4v4m0 6v4h-4m-6 0H5v-4"/></svg>
         </button>
       </div>
       <div class="route-progress" aria-hidden="true"><div id="progress-fill"></div></div>
@@ -186,7 +185,10 @@
 
     <section class="panel glass" id="scene-menu" popover aria-labelledby="setting-heading">
       <div class="panel-heading">
-        <h2 id="setting-heading">Scene settings</h2>
+        <div>
+          <h2 id="setting-heading">Scene settings</h2>
+          <p class="phase-label" id="scene-light">Daylight</p>
+        </div>
         <button type="button" class="close-button" popovertarget="scene-menu" popovertargetaction="hide" aria-label="Close scene settings">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
         </button>

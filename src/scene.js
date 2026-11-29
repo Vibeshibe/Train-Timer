@@ -2,16 +2,10 @@ const SCENE = { width: 1200, height: 420, railY: 309 };
 const TRAIN_RAIL_Y = 93;
 
 const vehicles = {
-  "ice-3": { width: 637, lengthScale: 1.17, lampX: 627, lampY: 74, sway: .65, speed: 4 },
+  "ice-3": { width: 637, lengthScale: 1.17, lampX: 627, lampY: 74, sway: .65, speed: 6 },
   "classic-electric": { width: 526, lengthScale: 1.1, lampX: 522, lampY: 69, sway: .9, speed: 3 },
   "steam-train": { width: 490, lengthScale: 1, lampX: 480, lampY: 62, sway: 1.1, speed: 1 },
   "br-423": { width: 486, lengthScale: 1.12, lampX: 481, lampY: 73.5, sway: .8, speed: 2 },
-};
-
-const landscapes = {
-  hills: { stations: ["Alderfield", "Birchmere", "Wrenford", "Windmill Halt", "Meadowbank", "Willow Bend"] },
-  mountains: { stations: ["Pinecrest", "Silver Pass", "Glacier Lake", "Fir Valley", "High Tarn", "Copper Ridge"] },
-  city: { stations: ["Westbridge", "Glassmarket", "Central", "Riverside", "Eastgate", "North Quay"] },
 };
 
 const daylightLabels = { day: "Daylight", dusk: "Dusk", night: "Night", dawn: "Dawn" };
@@ -58,7 +52,7 @@ function placePlatform(element, x, show) {
 }
 
 class JourneyScene {
-  constructor(element, progressBar, onViewportChange) {
+  constructor(element, { progressBar, lightingLabel }, onViewportChange) {
     this.element = element;
     const find = (id) => element.querySelector(`#${id}`);
     this.horizon = find("horizon");
@@ -69,11 +63,9 @@ class JourneyScene {
     this.platformCurrent = find("platform-current");
     this.platformNext = find("platform-next");
     this.trainPosition = find("train-position");
-    this.suspension = find("train-suspension");
     this.train = find("train");
     this.beam = find("headlight-beam");
-    this.location = find("scene-location");
-    this.lightingLabel = find("scene-light");
+    this.lightingLabel = lightingLabel;
     this.progressBar = progressBar;
     this.motion = { elapsedMs: 0, round: 0, speed: 1, offset: 0, stationSpeed: 1 };
     this.reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -94,7 +86,8 @@ class JourneyScene {
       setUse(this.horizon, `${landscape}-horizon`);
       setUse(this.railBase, `${landscape}-rail`);
       for (const platform of [this.platformCurrent, this.platformNext]) {
-        setUse(platform.firstElementChild, `${landscape}-station`);
+        platform.firstElementChild.toggleAttribute("hidden", landscape !== "city");
+        setUse(platform.lastElementChild, `${landscape}-station`);
       }
       for (const [layer, suffix] of [[this.middle, "middle"], [this.near, "near"], [this.railDetails, "front"]]) {
         for (const tile of layer.children) setUse(tile, `${landscape}-${suffix}`);
@@ -123,14 +116,16 @@ class JourneyScene {
     const platformScale = Math.min(1, trainWidth / longestTrain / .72);
     const center = SCENE.width / 2;
     const transform = `translate(${center} ${SCENE.railY}) scale(${platformScale}) translate(${-center} ${-SCENE.railY})`;
+    const foundation = `translate(${center} 0) scale(${platformScale} 1) translate(${-center} 0)`;
     for (const platform of [this.platformCurrent, this.platformNext]) {
-      platform.firstElementChild.setAttribute("transform", transform);
+      platform.firstElementChild.setAttribute("transform", foundation);
+      platform.lastElementChild.setAttribute("transform", transform);
     }
   }
 
   render(snapshot, workDurationMs) {
     const { phase, phaseElapsedMs, elapsedMs, progress, status } = snapshot;
-    const { landscape, lighting, train, weather } = this.settings;
+    const { lighting, train, weather } = this.settings;
     const parked = phase.kind === "break" || status === "complete";
     const legProgress = parked ? 1 : phaseElapsedMs / workDurationMs;
     const leg = travelAlongLeg(legProgress, workDurationMs);
@@ -151,32 +146,21 @@ class JourneyScene {
     translate(this.railDetails, reduced ? 0 : -(traveled % SCENE.width));
     placePlatform(this.platformCurrent, -leg.traveled * stationSpeed, !reduced || legProgress === 0);
     placePlatform(this.platformNext, (leg.distance - leg.traveled) * stationSpeed, !reduced || parked);
-    this.renderSuspension(reduced ? 0 : leg.speed, baseDistance);
+    this.renderBodyMotion(reduced ? 0 : leg.speed, baseDistance);
 
     const daylight = timeOfDay(lighting, progress);
     const palette = daylight === "dawn" ? "dusk" : daylight;
     if (this.element.dataset.time !== palette) this.element.dataset.time = palette;
     const weatherLabel = weatherLabels[weather];
-    this.setText(this.lightingLabel, weatherLabel ? `${daylightLabels[daylight]} · ${weatherLabel}` : daylightLabels[daylight]);
+    const lightDescription = weatherLabel ? `${daylightLabels[daylight]} · ${weatherLabel}` : daylightLabels[daylight];
+    if (this.lightingLabel.textContent !== lightDescription) this.lightingLabel.textContent = lightDescription;
     this.progressBar.style.width = `${(progress * 100).toFixed(2)}%`;
-
-    const { stations } = landscapes[landscape];
-    const origin = stations[(phase.round - 1) % stations.length];
-    const destination = stations[phase.round % stations.length];
-    const location = parked ? `${destination} Station`
-      : legProgress === 0 ? `${origin} Station` : `To ${destination}`;
-    this.setText(this.location, location);
   }
 
-  renderSuspension(speed, distance) {
-    const { width, sway } = vehicles[this.settings.train];
+  renderBodyMotion(speed, distance) {
+    const { sway } = vehicles[this.settings.train];
     const motion = speed * sway;
-    const bounce = motion * (.57 * Math.sin(distance * .24) + .25 * Math.sin(distance * .63));
-    const tilt = motion * .11 * Math.sin(distance * .14);
-    this.suspension.setAttribute("transform", `translate(0 ${bounce.toFixed(2)}) rotate(${tilt.toFixed(3)} ${width / 2} 81)`);
-  }
-
-  setText(element, value) {
-    if (element.textContent !== value) element.textContent = value;
+    const bounce = motion * (.43 * Math.sin(distance * .14) + .14 * Math.sin(distance * .36));
+    this.trainPosition.style.setProperty("--body-shift", `${bounce.toFixed(2)}px`);
   }
 }

@@ -1,18 +1,27 @@
 document.getElementById("landscapes-art").insertAdjacentHTML("beforeend", `
   <!-- Repeating scenery tiles are 1200 units wide. Wheel contact is at y=309. -->
+  <path id="turbine-blade" d="M-1-2C-2-10-3.9-18-3.4-27C-2.9-36-1.5-45 0-48
+                            C2-44 2.4-33 2.4-24C2.3-15 1.6-8 1.4-2Z" class="turbine"/>
   <g id="turbine">
-    <path d="M-1.7 0H1.7L4.8 78H-4.8Z" class="turbine"/>
+    <path d="M-2.1 0H2.1L4.9 78H-4.9Z" class="turbine"/>
+    <path d="M-7-2Q-7-5-3-5H6Q10-5 10-2V1H-7Z" class="turbine-nacelle"/>
     <g class="turbine-rotor">
-      <path d="M0 0L-34-19Q-41-24-35-23L0-4Z
-               M0 0L11-38Q14-47 15-40L4 1Z
-               M0 0L28 30Q34 37 29 34L-1 4Z" class="turbine"/>
+      <use href="#turbine-blade"/>
+      <use href="#turbine-blade" transform="rotate(120)"/>
+      <use href="#turbine-blade" transform="rotate(240)"/>
     </g>
-    <circle r="4" class="turbine"/>
-    <circle cy="-4" r="2" class="beacon"/>
+    <circle r="3.2" class="turbine"/>
+    <circle cx="6" cy="-5" r="1.6" class="beacon"/>
   </g>
   <g id="radio-tower">
-    <path d="M-1.5 0H1.5L6 54H3L0 15L-3 54H-6Z M-8 16H8V18H-8Z M-6 33H6V35H-6Z" class="shade"/>
-    <circle cy="-2" r="2.6" class="beacon beacon-alternate"/>
+    <path d="M-10 59H10V62H-10Z M-8 59L-2.7 8H-1L-5.8 59Z
+             M8 59L2.7 8H1L5.8 59Z M-.8-8H.8V10H-.8Z" class="mast-frame"/>
+    <path d="M-6.9 48L4.7 36L6.7 37L-4.8 49Z M-5.6 37L3.1 24L4.9 26L-3.6 39Z
+             M-3.9 25L1.3 12L2.9 13L-2.2 27Z M-6 51H6V53H-6Z M-4.7 38H4.7V40H-4.7Z
+             M-3.5 25H3.5V27H-3.5Z M-2.5 12H2.5V14H-2.5Z" class="mast-frame"/>
+    <path d="M-3 14H3.4V19H-3.5Z M-5.1 30H5.1V35H-5.6Z M-7 46H7V51H-7.5Z" class="mast-marker"/>
+    <path d="M-5 4H-3.3V15H-5Z M3.3 4H5V15H3.3Z" class="mast-frame"/>
+    <circle cy="-8" r="2.2" class="beacon beacon-alternate"/>
   </g>
   <g id="oak">
     <path d="M-2-32H2L3 0H-3Z" class="tree-trunk"/>
@@ -59,16 +68,12 @@ document.getElementById("landscapes-art").insertAdjacentHTML("beforeend", `
     <use href="#bench" x="786" y="299"/>
   </g>
 
-  <!-- Wind turbines sit on the distant ridge. The farm and hedges pass in front. -->
+  <!-- The field ridge carries the turbines and radio mast past the fixed skyline. -->
   <g id="hills-horizon">
     <path d="M0 244C82 222 117 195 203 201C276 206 289 224 355 216C414 210 447 167 522 162
              C602 156 635 200 715 194C789 188 838 156 914 150C1019 141 1086 187 1200 211V309H0Z" class="distance"/>
     <path d="M0 251C114 229 187 208 282 224S433 222 499 196S619 204 675 211
              C786 225 843 172 932 170C1031 168 1082 205 1200 219V309H0Z" class="ridge"/>
-    <use href="#turbine" transform="translate(672 149) scale(.61)" style="--rotor-offset: -2s"/>
-    <use href="#turbine" transform="translate(866 116) scale(.55)" style="--rotor-offset: -6s"/>
-    <use href="#turbine" transform="translate(945 102) scale(.66)" style="--rotor-offset: -9s"/>
-    <use href="#radio-tower" transform="translate(518 137) scale(.49)"/>
   </g>
   <g id="hills-middle">
     <path d="M0 255C99 244 146 203 254 202C363 201 409 248 524 247C626 246 693 213 780 215
@@ -77,6 +82,10 @@ document.getElementById("landscapes-art").insertAdjacentHTML("beforeend", `
              C251 223 219 256 163 268Z" class="field-light"/>
     <path d="M653 246C718 237 740 220 790 221C852 220 898 232 948 247
              C843 235 824 249 770 267Z" class="field-warm"/>
+    <use href="#turbine" transform="translate(672 185) scale(.61)" style="--rotor-offset: -2s"/>
+    <use href="#turbine" transform="translate(855 184) scale(.55)" style="--rotor-offset: -6s"/>
+    <use href="#turbine" transform="translate(961 197) scale(.66)" style="--rotor-offset: -9s"/>
+    <use href="#radio-tower" transform="translate(525 209) scale(.64)"/>
     <path d="M97 265C149 264 172 242 228 237C260 234 294 231 345 237
              C290 239 260 237 225 242C172 249 160 269 97 269Z" class="tree"/>
     <use href="#oak" transform="translate(235 241) scale(.31)"/>
@@ -121,13 +130,13 @@ document.getElementById("landscapes-art").insertAdjacentHTML("beforeend", `
              L199 112L193 126L179 123Z M566 111L579 98L603 104L626 74L640 68L660 87L669 82
              L700 116L678 105L670 111L655 101L644 103L636 90L621 111L605 115L600 109L584 116Z
              M967 143L997 119L1042 133L1048 139L1018 134L1000 141L989 135Z" class="snowcap"/>
-    <use href="#radio-tower" transform="translate(429 159) scale(.47)"/>
   </g>
   <g id="mountains-middle">
     <path d="M0 243C61 228 107 197 171 195C232 193 275 218 340 245C401 270 505 270 564 253
              C652 227 710 184 803 194C938 209 1035 267 1200 243V308H0Z" class="middle"/>
     <path d="M0 262C103 233 133 209 197 210C255 212 287 241 349 258C433 281 497 282 573 261
              C670 235 735 209 799 210C926 212 1022 286 1200 262V309H0Z" class="ridge"/>
+    <use href="#radio-tower" transform="translate(442 236) scale(.55)"/>
     <use href="#pine-grove" transform="translate(126 235) scale(.7)"/>
     <use href="#pine-grove" transform="translate(184 232) scale(.79)"/>
     <use href="#pine-grove" transform="translate(727 230) scale(.65)"/>
@@ -162,9 +171,7 @@ document.getElementById("landscapes-art").insertAdjacentHTML("beforeend", `
              V196H1025V160H1031V196H1055V217H1094V181H1123V199H1150V227H1200V420Z" class="distance"/>
     <path d="M132 177L143 167H190L198 177Z M261 181L280 170L300 181Z
              M538 177L554 161L571 177Z M779 156V146H832V156Z
-             M802 146V122H805V146Z M1089 181L1106 168L1128 181Z" class="ridge"/>
-    <circle cx="803.5" cy="121" r="2.7" class="beacon beacon-alternate"/>
-    <use href="#radio-tower" transform="translate(1029 146) scale(.42)"/>
+             M1089 181L1106 168L1128 181Z" class="ridge"/>
   </g>
   <g id="city-mid-block">
     <path d="M-25-51H26V0H-25Z" class="middle"/>
@@ -176,6 +183,7 @@ document.getElementById("landscapes-art").insertAdjacentHTML("beforeend", `
     <path d="M0 420V257H54V242H116V263H177V237H217V250H264V225H316V245H365V255H418V237H475
              V220H521V251H563V230H620V263H675V241H734V217H784V245H820V262H862V233H908V248H955
              V225H1009V252H1064V237H1121V248H1164V257H1200V420Z" class="middle"/>
+    <use href="#radio-tower" transform="translate(755 182) scale(.59)"/>
     <use href="#city-mid-block" transform="translate(89 283) scale(.96)"/>
     <use href="#city-mid-block" transform="translate(142 295) scale(.84)"/>
     <use href="#city-mid-block" transform="translate(331 281) scale(.93)"/>
@@ -206,10 +214,17 @@ document.getElementById("landscapes-art").insertAdjacentHTML("beforeend", `
     <use href="#city-street-house" transform="translate(1081 399) scale(1.01)"/>
     <path d="M0 401H1200V404H0Z" class="station-platform"/>
   </g>
+  <g id="city-station-foundation">
+    <path d="M307 319H893V420H307Z" class="bridge-face"/>
+    <path d="M307 319H893V334H307Z M307 409H893V420H307Z" class="bridge-shadow"/>
+    <path d="M307 352H893V355H307Z M307 374H893V377H307Z M307 396H893V399H307Z
+             M402 334H405V352H402Z M565 334H568V352H565Z M735 334H738V352H735Z
+             M478 355H481V374H478Z M650 355H653V374H650Z M816 355H819V374H816Z
+             M402 377H405V396H402Z M565 377H568V396H565Z M735 377H738V396H735Z" class="bridge-detail"/>
+    <path d="M307 334H321V420H307Z M879 334H893V420H879Z" class="bridge-shadow"/>
+  </g>
   <g id="city-station">
-    <path d="M312 304H888V330H312Z" class="bridge-face"/>
     <path d="M301 304H899V315H301Z" class="bridge-cap"/>
-    <path d="M312 324H888V330H312Z" class="bridge-shadow"/>
     <use href="#platform"/>
     <path d="M490 264H710V300H490Z" class="station-wall"/>
     <path d="M502 273H698V297H502Z" class="station-glass"/>

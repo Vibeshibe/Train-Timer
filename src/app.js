@@ -33,7 +33,8 @@ function readSchedule() {
 }
 
 const timer = new JourneyTimer(readSchedule());
-const scene = new JourneyScene(get("scene"), get("progress-fill"), () => {
+const sceneLabels = { progressBar: get("progress-fill"), lightingLabel: get("scene-light") };
+const scene = new JourneyScene(get("scene"), sceneLabels, () => {
   scene.fitTrain();
   redraw();
 });
