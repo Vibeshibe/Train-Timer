@@ -58,7 +58,7 @@ function placePlatform(element, x, show) {
 }
 
 class JourneyScene {
-  constructor(element, onViewportChange) {
+  constructor(element, progressBar, onViewportChange) {
     this.element = element;
     const find = (id) => element.querySelector(`#${id}`);
     this.horizon = find("horizon");
@@ -74,7 +74,7 @@ class JourneyScene {
     this.beam = find("headlight-beam");
     this.location = find("scene-location");
     this.lightingLabel = find("scene-light");
-    this.progressBar = find("progress-fill");
+    this.progressBar = progressBar;
     this.motion = { elapsedMs: 0, round: 0, speed: 1, offset: 0, stationSpeed: 1 };
     this.reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     this.reducedMotion.addEventListener("change", onViewportChange);
@@ -94,7 +94,7 @@ class JourneyScene {
       setUse(this.horizon, `${landscape}-horizon`);
       setUse(this.railBase, `${landscape}-rail`);
       for (const platform of [this.platformCurrent, this.platformNext]) {
-        setUse(platform, `${landscape}-station`);
+        setUse(platform.firstElementChild, `${landscape}-station`);
       }
       for (const [layer, suffix] of [[this.middle, "middle"], [this.near, "near"], [this.railDetails, "front"]]) {
         for (const tile of layer.children) setUse(tile, `${landscape}-${suffix}`);
@@ -112,11 +112,20 @@ class JourneyScene {
     const { width, lengthScale } = vehicles[this.settings.train];
     const { clientWidth, clientHeight } = this.element;
     const sceneWidth = Math.min(SCENE.width, clientWidth / Math.max(clientHeight, 1) * SCENE.height);
-    const scale = Math.max(.1, Math.min(.88, (sceneWidth - 52) / (width * lengthScale)));
+    const trainWidth = sceneWidth * (clientWidth < 640 ? .84 : .69);
+    const scale = Math.max(.1, Math.min(.88, trainWidth / (width * lengthScale)));
     const scaleX = scale * lengthScale;
     const x = (SCENE.width - width * scaleX) / 2;
     const y = SCENE.railY - TRAIN_RAIL_Y * scale;
     this.trainPosition.setAttribute("transform", `translate(${x} ${y}) scale(${scaleX} ${scale})`);
+
+    const longestTrain = vehicles["ice-3"].width * vehicles["ice-3"].lengthScale;
+    const platformScale = Math.min(1, trainWidth / longestTrain / .72);
+    const center = SCENE.width / 2;
+    const transform = `translate(${center} ${SCENE.railY}) scale(${platformScale}) translate(${-center} ${-SCENE.railY})`;
+    for (const platform of [this.platformCurrent, this.platformNext]) {
+      platform.firstElementChild.setAttribute("transform", transform);
+    }
   }
 
   render(snapshot, workDurationMs) {

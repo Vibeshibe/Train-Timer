@@ -1,6 +1,8 @@
 const get = (id) => document.getElementById(id);
 
 const form = get("timer-form");
+const timerMenu = get("timer-menu");
+const fullscreenToggle = get("fullscreen-toggle");
 const work = get("work-minutes");
 const rest = get("break-minutes");
 const rounds = get("rounds");
@@ -31,7 +33,7 @@ function readSchedule() {
 }
 
 const timer = new JourneyTimer(readSchedule());
-const scene = new JourneyScene(get("scene"), () => {
+const scene = new JourneyScene(get("scene"), get("progress-fill"), () => {
   scene.fitTrain();
   redraw();
 });
@@ -141,7 +143,7 @@ form.addEventListener("input", () => {
   if (work.validity.valid) workByMode[mode] = work.valueAsNumber;
   if (!rest.disabled && rest.validity.valid) sprintSettings.breakMinutes = rest.valueAsNumber;
   if (!rounds.disabled && rounds.validity.valid) sprintSettings.rounds = rounds.valueAsNumber;
-  if (!form.checkValidity()) return;
+  if (!form.matches(":valid")) return;
   timer.reset(readSchedule());
   redraw();
 });
@@ -156,7 +158,12 @@ form.addEventListener("submit", (event) => {
     timer.start();
   }
   redraw();
+  if (timerMenu.matches(":popover-open")) timerMenu.hidePopover();
 });
+
+form.addEventListener("invalid", () => {
+  if (!timerMenu.matches(":popover-open")) timerMenu.showPopover();
+}, true);
 
 reset.addEventListener("click", () => {
   applyMode();
@@ -167,6 +174,20 @@ reset.addEventListener("click", () => {
 for (const control of [...sceneFields, ...trainOptions]) {
   control.addEventListener("change", applySceneSettings);
 }
+
+fullscreenToggle.hidden = !document.fullscreenEnabled;
+fullscreenToggle.addEventListener("click", async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    // The scene still fills the viewport if fullscreen is unavailable.
+  }
+});
+
+document.addEventListener("fullscreenchange", () => {
+  fullscreenToggle.setAttribute("aria-pressed", Boolean(document.fullscreenElement));
+});
 
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && frame !== null) {

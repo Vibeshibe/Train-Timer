@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f0f2e9">
   <meta name="description" content="A focus timer that takes you on a train journey.">
   <title>Train Timer</title>
@@ -18,9 +18,22 @@
 <body>
   <main class="shell">
     <header class="masthead">
-      <div class="brand">
-        <img class="brand-mark" src="./assets/icon.svg" alt="" width="40" height="40">
+      <div class="brand glass">
+        <img class="brand-mark" src="./assets/icon.svg" alt="" width="32" height="32">
         <h1>Train Timer</h1>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="toolbar-button glass" popovertarget="timer-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+          Timer
+        </button>
+        <button type="button" class="toolbar-button glass" popovertarget="scene-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M4 16l5-7 4 6 3-4 4 5M18 5h.01"/></svg>
+          Scene
+        </button>
+        <button type="button" class="toolbar-button glass icon-button" id="fullscreen-toggle" aria-label="Full screen" aria-pressed="false" title="Full screen" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9V5h4m6 0h4v4m0 6v4h-4m-6 0H5v-4"/></svg>
+        </button>
       </div>
     </header>
 
@@ -95,8 +108,8 @@
             </g>
           </g>
           <g id="platforms">
-            <use id="platform-current" href="#hills-station"/>
-            <use id="platform-next" href="#hills-station"/>
+            <g id="platform-current"><use href="#hills-station"/></g>
+            <g id="platform-next"><use href="#hills-station"/></g>
           </g>
           <use id="rail-top" href="#rails"/>
           <g id="train-position">
@@ -120,104 +133,113 @@
           </div>
           <span class="scene-pill scene-light" id="scene-light">Daylight</span>
         </div>
-        <div class="route-progress" aria-hidden="true"><div id="progress-fill"></div></div>
       </div>
     </section>
 
-    <div class="control-grid">
-      <section class="panel timer-panel" aria-labelledby="timer-heading">
-        <div class="panel-heading">
-          <h2 id="timer-heading">Focus timer</h2>
-          <span id="timer-status" class="timer-status" aria-live="polite">Ready</span>
-        </div>
-        <div class="mode-picker" role="group" aria-label="Timer mode">
-          <button type="button" data-mode="single" aria-pressed="true">Single timer</button>
-          <button type="button" data-mode="sprints" aria-pressed="false">Sprints</button>
-        </div>
-        <form id="timer-form">
-          <div class="phase-display">
-            <div id="countdown" class="countdown" role="timer" aria-label="Time remaining">25:00</div>
-            <p id="phase-label" class="phase-label" aria-live="polite">Ready to depart</p>
-          </div>
-          <fieldset id="duration-fields" class="duration-fields">
-            <legend class="sr-only">Session length</legend>
-            <label class="field">
-              <span id="work-label">Duration</span>
-              <span class="number-field"><input id="work-minutes" type="number" min="0.1" max="180" step="0.1" value="25" required aria-describedby="work-unit"><span id="work-unit">min</span></span>
-            </label>
-            <div class="sprint-fields" id="sprint-fields" hidden>
-              <label class="field">
-                <span>Break</span>
-                <span class="number-field"><input id="break-minutes" type="number" min="0.1" max="60" step="0.1" value="2" required aria-describedby="break-unit"><span id="break-unit">min</span></span>
-              </label>
-              <label class="field">
-                <span>Rounds</span>
-                <span class="number-field"><input id="rounds" type="number" min="1" max="24" step="1" value="2" required></span>
-              </label>
-            </div>
-          </fieldset>
-          <div class="timer-actions">
-            <button type="submit" class="primary" id="timer-action">Depart</button>
-            <button type="button" class="secondary reset" id="timer-reset" disabled>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6.3 6.3 0 1 1 .4 5.3M4 8V3.5M4 8h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Reset
-            </button>
-          </div>
-        </form>
-      </section>
+    <section class="timer-dock glass" aria-label="Focus timer">
+      <div class="phase-display">
+        <div id="countdown" class="countdown" role="timer" aria-label="Time remaining">25:00</div>
+        <p id="phase-label" class="phase-label" aria-live="polite">Ready to depart</p>
+        <span id="timer-status" class="sr-only" aria-live="polite">Ready</span>
+      </div>
+      <div class="timer-actions">
+        <button type="submit" class="primary" id="timer-action" form="timer-form">Depart</button>
+        <button type="button" class="secondary reset" id="timer-reset" aria-label="Reset timer" title="Reset timer" disabled>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6.3 6.3 0 1 1 .4 5.3M4 8V3.5M4 8h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Reset</span>
+        </button>
+      </div>
+      <div class="route-progress" aria-hidden="true"><div id="progress-fill"></div></div>
+    </section>
 
-      <section class="panel settings-panel" aria-labelledby="setting-heading">
-        <div class="panel-heading"><h2 id="setting-heading">Set the scene</h2></div>
-        <fieldset class="vehicle-picker">
-          <legend>Train</legend>
-          <div class="vehicle-grid">
-            <label class="vehicle-option">
-              <input type="radio" name="train" value="ice-3" checked>
-              <span class="vehicle-tile"><svg viewBox="452 38 190 62" aria-hidden="true"><use href="#ice-3"/></svg><span>ICE 3</span></span>
+    <section class="panel glass" id="timer-menu" popover aria-labelledby="timer-heading">
+      <div class="panel-heading">
+        <h2 id="timer-heading">Timer settings</h2>
+        <button type="button" class="close-button" popovertarget="timer-menu" popovertargetaction="hide" aria-label="Close timer settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="mode-picker" role="group" aria-label="Timer mode">
+        <button type="button" data-mode="single" aria-pressed="true">Single timer</button>
+        <button type="button" data-mode="sprints" aria-pressed="false">Sprints</button>
+      </div>
+      <form id="timer-form">
+        <fieldset id="duration-fields" class="duration-fields">
+          <legend class="sr-only">Session length</legend>
+          <label class="field">
+            <span id="work-label">Duration</span>
+            <span class="number-field"><input id="work-minutes" type="number" min="0.1" max="180" step="0.1" value="25" required aria-describedby="work-unit"><span id="work-unit">min</span></span>
+          </label>
+          <div class="sprint-fields" id="sprint-fields" hidden>
+            <label class="field">
+              <span>Break</span>
+              <span class="number-field"><input id="break-minutes" type="number" min="0.1" max="60" step="0.1" value="2" required aria-describedby="break-unit"><span id="break-unit">min</span></span>
             </label>
-            <label class="vehicle-option">
-              <input type="radio" name="train" value="classic-electric">
-              <span class="vehicle-tile"><svg viewBox="338 13 193 87" aria-hidden="true"><use href="#classic-electric"/></svg><span>Classic electric</span></span>
-            </label>
-            <label class="vehicle-option">
-              <input type="radio" name="train" value="steam-train">
-              <span class="vehicle-tile"><svg viewBox="294 15 202 85" aria-hidden="true"><use href="#steam-train"/></svg><span>Steam</span></span>
-            </label>
-            <label class="vehicle-option">
-              <input type="radio" name="train" value="br-423">
-              <span class="vehicle-tile"><svg viewBox="295 31 197 69" aria-hidden="true"><use href="#br-423"/></svg><span>S-Bahn BR 423</span></span>
+            <label class="field">
+              <span>Rounds</span>
+              <span class="number-field"><input id="rounds" type="number" min="1" max="24" step="1" value="2" required></span>
             </label>
           </div>
         </fieldset>
-        <div class="setting-fields">
-          <label class="field">
-            <span>Landscape</span>
-            <select id="landscape">
-              <option value="hills">Windmill country</option><option value="mountains">Alpine valley</option><option value="city">City viaduct</option>
-            </select>
+      </form>
+    </section>
+
+    <section class="panel glass" id="scene-menu" popover aria-labelledby="setting-heading">
+      <div class="panel-heading">
+        <h2 id="setting-heading">Scene settings</h2>
+        <button type="button" class="close-button" popovertarget="scene-menu" popovertargetaction="hide" aria-label="Close scene settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <fieldset class="vehicle-picker">
+        <legend>Train</legend>
+        <div class="vehicle-grid">
+          <label class="vehicle-option">
+            <input type="radio" name="train" value="ice-3" checked>
+            <span class="vehicle-tile"><svg viewBox="452 38 190 62" aria-hidden="true"><use href="#ice-3"/></svg><span>ICE 3</span></span>
           </label>
-          <label class="field">
-            <span>Light</span>
-            <select id="lighting">
-              <option value="day">Daylight</option><option value="cycle">Day and night</option><option value="night">Night</option>
-            </select>
+          <label class="vehicle-option">
+            <input type="radio" name="train" value="classic-electric">
+            <span class="vehicle-tile"><svg viewBox="338 13 193 87" aria-hidden="true"><use href="#classic-electric"/></svg><span>Classic electric</span></span>
           </label>
-          <label class="field">
-            <span>Weather</span>
-            <select id="weather">
-              <option value="clear">Clear</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="fog">Fog</option>
-            </select>
+          <label class="vehicle-option">
+            <input type="radio" name="train" value="steam-train">
+            <span class="vehicle-tile"><svg viewBox="294 15 202 85" aria-hidden="true"><use href="#steam-train"/></svg><span>Steam</span></span>
           </label>
-          <label class="field">
-            <span>Season</span>
-            <select id="season">
-              <option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option>
-            </select>
+          <label class="vehicle-option">
+            <input type="radio" name="train" value="br-423">
+            <span class="vehicle-tile"><svg viewBox="295 31 197 69" aria-hidden="true"><use href="#br-423"/></svg><span>S-Bahn BR 423</span></span>
           </label>
         </div>
-      </section>
-    </div>
-    <noscript><p>Enable JavaScript to start a train journey.</p></noscript>
+      </fieldset>
+      <div class="setting-fields">
+        <label class="field">
+          <span>Landscape</span>
+          <select id="landscape">
+            <option value="hills">Windmill country</option><option value="mountains">Alpine valley</option><option value="city">City viaduct</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Light</span>
+          <select id="lighting">
+            <option value="day">Daylight</option><option value="cycle">Day and night</option><option value="night">Night</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Weather</span>
+          <select id="weather">
+            <option value="clear">Clear</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="fog">Fog</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Season</span>
+          <select id="season">
+            <option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option>
+          </select>
+        </label>
+      </div>
+    </section>
+    <noscript><p class="script-notice glass">Enable JavaScript to start a train journey.</p></noscript>
   </main>
 </body>
 </html>
