@@ -64,3 +64,7 @@ The release baseline is `0.1.0`. Use `type(scope): description` or `type: descri
 | Docs, tests, or internal maintenance | `docs: clarify the local preview instructions` | No bump by itself |
 
 Record user-facing changes under **Unreleased** in the changelog. When preparing a release, apply the highest relevant bump, update `VERSION` and the README badge, move the changelog entries under the new version, and tag the release commit as `vMAJOR.MINOR.PATCH`. [Changelog](CHANGELOG.md)
+
+## License
+
+Train Timer's source code, original SVG artwork, and sound generator are available under the [MIT License](LICENSE).
