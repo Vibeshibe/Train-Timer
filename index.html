@@ -8,6 +8,8 @@
   <meta name="description" content="A focus timer that takes you on a train journey.">
   <title>Train Timer</title>
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./assets/styles.css">
   <!-- Same-document SVG references and deferred scripts work from local files as well as HTTP. -->
   <script defer src="./assets/landscapes.js"></script>
@@ -15,7 +17,9 @@
   <script defer src="./src/timer.js"></script>
   <script defer src="./src/i18n.js"></script>
   <script defer src="./src/scene.js"></script>
+  <script defer src="./src/sound.js"></script>
   <script defer src="./src/app.js"></script>
+  <script defer src="./src/pwa.js"></script>
 </head>
 <body>
   <main class="shell">
@@ -26,10 +30,17 @@
       </div>
     </header>
 
-    <button type="button" class="language-switch glass" id="language-toggle" aria-label="Switch to German" title="Switch to German" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.5 4 5.5 4 9s-1.3 6.5-4 9c-2.7-2.5-4-5.5-4-9s1.3-6.5 4-9Z"/></svg>
-      <span>DE</span>
-    </button>
+    <label class="language-switch glass" id="language-control" hidden>
+      <svg class="language-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.5 4 5.5 4 9s-1.3 6.5-4 9c-2.7-2.5-4-5.5-4-9s1.3-6.5 4-9Z"/></svg>
+      <select id="language-select" aria-label="Language" data-i18n-aria="language">
+        <option value="en" lang="en">English</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="pl" lang="pl">Polski</option>
+        <option value="uk" lang="uk">Українська</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+      <svg class="language-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+    </label>
 
     <section class="journey" aria-label="Train journey" data-i18n-aria="journey">
       <div class="scene" id="scene">
@@ -262,6 +273,18 @@
           </select>
         </label>
       </div>
+      <fieldset class="sound-controls">
+        <legend data-i18n="sound">Sound</legend>
+        <label class="sound-option">
+          <input type="checkbox" id="station-sounds">
+          <span data-i18n="stationChimes">Station chimes</span>
+        </label>
+        <label class="sound-option">
+          <input type="checkbox" id="train-sounds">
+          <span data-i18n="trainSounds">Train sounds</span>
+        </label>
+      </fieldset>
+      <button type="button" class="secondary install-app" id="install-app" data-i18n="installApp" hidden>Install app</button>
     </section>
     <noscript><p class="script-notice glass">Enable JavaScript to start a train journey.</p></noscript>
   </main>

@@ -74,6 +74,14 @@ class JourneyScene {
     this.motion = { elapsedMs: 0, round: 0, speed: 1, offset: 0, stationSpeed: 1, traveled: 0 };
   }
 
+  restorePosition(position) {
+    if (!position) return;
+    const { elapsedMs, round, speed, offset, stationSpeed, traveled } = position;
+    if (![elapsedMs, round, speed, offset, stationSpeed, traveled].every(Number.isFinite)) return;
+    if (elapsedMs < 0 || !Number.isInteger(round) || round < 0 || speed <= 0 || stationSpeed <= 0 || traveled < 0) return;
+    this.motion = { elapsedMs, round, speed, offset, stationSpeed, traveled };
+  }
+
   get hasTraveled() {
     return this.motion.traveled > 0;
   }

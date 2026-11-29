@@ -108,16 +108,26 @@ h2 { font-size: 1.14rem; font-weight: 730; letter-spacing: -.03em; }
   position: fixed;
   z-index: 2;
   inset: var(--top) var(--right) auto auto;
-  display: inline-flex;
+  display: grid;
   align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0 12px;
   border-radius: 11px;
   font-size: .88rem;
   font-weight: 700;
 }
 .language-switch:hover { background: var(--control-hover); }
+.language-switch select {
+  appearance: none;
+  min-height: 42px;
+  padding: 0 25px 0 34px;
+  border: 0;
+  border-radius: inherit;
+  color: inherit;
+  background: transparent;
+}
+.language-switch option { color: CanvasText; background: Canvas; }
+.language-switch svg { position: absolute; pointer-events: none; }
+.language-globe { inset-inline-start: 9px; }
+.language-chevron { inset-inline-end: 5px; }
 .toolbar-button svg, .close-button svg, .language-switch svg {
   width: 18px;
   height: 18px;
@@ -527,6 +537,38 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .vehicle-option input:checked + .vehicle-tile { border-color: var(--green); background: var(--control-selected); }
 .vehicle-option input:focus-visible + .vehicle-tile { outline: 2px solid #328477; outline-offset: 3px; }
 .setting-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 12px; }
+.sound-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 15px;
+}
+.sound-controls legend {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.sound-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 9px;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: var(--control-fill);
+  font-size: .875rem;
+  cursor: pointer;
+}
+.sound-option input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--green);
+}
+.install-app { width: 100%; margin-top: 12px; }
 .field > select {
   width: 100%;
   padding-inline: 8px;

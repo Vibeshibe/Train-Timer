@@ -44,6 +44,25 @@ class JourneyTimer {
     this.startedAt = null;
   }
 
+  save() {
+    return {
+      elapsedBeforeStart: this.elapsedBeforeStart,
+      startedAt: this.startedAt,
+      hasStarted: this.hasStarted,
+    };
+  }
+
+  restore(state) {
+    if (!state || typeof state.hasStarted !== "boolean") return;
+    const { elapsedBeforeStart, startedAt, hasStarted } = state;
+    if (!Number.isFinite(elapsedBeforeStart) || elapsedBeforeStart < 0 || elapsedBeforeStart > this.schedule.totalMs) return;
+    if (startedAt !== null && (!Number.isFinite(startedAt) || startedAt < 0)) return;
+    if (!hasStarted && (startedAt !== null || elapsedBeforeStart !== 0)) return;
+    this.elapsedBeforeStart = elapsedBeforeStart;
+    this.startedAt = startedAt;
+    this.hasStarted = hasStarted;
+  }
+
   elapsed() {
     const runningTime = this.startedAt === null ? 0 : Math.max(0, this.now() - this.startedAt);
     return Math.min(this.elapsedBeforeStart + runningTime, this.schedule.totalMs);

@@ -1,0 +1,15 @@
+{
+  "name": "Train Timer",
+  "short_name": "Train Timer",
+  "description": "A focus timer that takes you on a train journey.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#203a47",
+  "background_color": "#dcebe8",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
