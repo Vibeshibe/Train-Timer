@@ -32,7 +32,7 @@ class JourneySounds {
         this.trainOutput.connect(this.context.destination);
         this.updateOutputs();
       }
-      if (this.context.state === "suspended") this.context.resume().catch(() => {});
+      if (this.context.state !== "running") this.context.resume().catch(() => {});
     } catch {
       // The timer remains usable if the browser cannot open an audio device.
     }

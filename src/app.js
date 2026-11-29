@@ -86,7 +86,7 @@ function redraw() {
   const previous = lastSnapshot;
   render(snapshot);
   lastSnapshot = snapshot;
-  const moving = !document.hidden && snapshot.status === "running" && snapshot.phase.kind === "work";
+  const moving = snapshot.status === "running" && snapshot.phase.kind === "work";
   sounds.setMoving(moving ? scene.settings.train : null);
   const cue = stationCue(previous, snapshot);
   if (cue) sounds.chime(cue);
