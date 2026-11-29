@@ -67,11 +67,11 @@ function render(snapshot) {
     const locked = status === "running" || status === "paused";
     for (const button of modeButtons) button.disabled = locked;
     durationFields.disabled = locked;
-    reset.disabled = status === "ready";
     action.textContent = actions[status];
     previousStatus = status;
   }
   scene.render(snapshot, timer.schedule.phases[0].endMs);
+  reset.disabled = status === "ready" && !scene.hasTraveled;
 }
 
 function updateText(element, value) {
@@ -151,11 +151,16 @@ form.addEventListener("input", () => {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  const { status } = timer.snapshot();
+  const snapshot = timer.snapshot();
+  const { status } = snapshot;
   if (status === "running") {
     timer.pause();
   } else {
-    if (status === "ready" || status === "complete") timer.reset(readSchedule());
+    if (status === "ready" || status === "complete") {
+      // Record the arrival even if the timer finished before the last frame.
+      if (status === "complete") render(snapshot);
+      timer.reset(readSchedule());
+    }
     timer.start();
   }
   redraw();
@@ -169,6 +174,7 @@ form.addEventListener("invalid", () => {
 reset.addEventListener("click", () => {
   applyMode();
   timer.reset(readSchedule());
+  scene.resetPosition();
   redraw();
 });
 

@@ -12,7 +12,7 @@ Open `http://localhost:8000/`. To host the app, publish `index.html`, `assets/` 
 
 The scene fills the viewport, with the controls in the bottom bar. The full-screen icon also hides the browser chrome where the browser supports it. Open **Timer** and choose **Single timer** for one timed leg, or **Sprints** to set a focus duration, break duration and round count. Enter time in minutes, with tenths available for short runs. A two-round sprint with five minutes of focus and two minutes of break lasts fourteen minutes. The train arrives as each focus leg ends and waits at the platform for each break, including the last one.
 
-Use **Depart**, **Pause**, **Resume** and **Reset** to control the journey. The active page reconciles the countdown and station position when you return from a background tab. Reloading starts a fresh timer.
+Use **Depart**, **Pause** and **Resume** to control the journey. **Depart again** starts a fresh countdown from the arrival station. **Reset** returns the train to the original station. The active page reconciles the countdown and station position when you return from a background tab. Reloading starts a fresh timer.
 
 ## Change the scene
 

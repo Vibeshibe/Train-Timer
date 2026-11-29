@@ -67,10 +67,18 @@ class JourneyScene {
     this.beam = find("headlight-beam");
     this.lightingLabel = lightingLabel;
     this.progressBar = progressBar;
-    this.motion = { elapsedMs: 0, round: 0, speed: 1, offset: 0, stationSpeed: 1 };
+    this.resetPosition();
     this.reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     this.reducedMotion.addEventListener("change", onViewportChange);
     new ResizeObserver(onViewportChange).observe(element);
+  }
+
+  resetPosition() {
+    this.motion = { elapsedMs: 0, round: 0, speed: 1, offset: 0, stationSpeed: 1, traveled: 0 };
+  }
+
+  get hasTraveled() {
+    return this.motion.traveled > 0;
   }
 
   configure(settings) {
@@ -133,13 +141,15 @@ class JourneyScene {
     const reduced = this.reducedMotion.matches;
     const { speed } = vehicles[train];
     const previous = this.motion;
-    const newJourney = status === "ready" || elapsedMs < previous.elapsedMs;
-    // Keep the visible terrain in place when the rider changes trains mid-journey.
-    const offset = newJourney ? 0 : previous.offset + baseDistance * (previous.speed - speed);
-    const newLeg = newJourney || phase.round !== previous.round || legProgress === 0;
+    const newSession = status === "ready" || elapsedMs < previous.elapsedMs;
+    // Keep the terrain aligned when the timer restarts or the rider changes trains.
+    const offset = newSession
+      ? previous.traveled - baseDistance * speed
+      : previous.offset + baseDistance * (previous.speed - speed);
+    const newLeg = newSession || phase.round !== previous.round || legProgress === 0;
     const stationSpeed = newLeg ? speed : previous.stationSpeed;
-    this.motion = { elapsedMs, round: phase.round, speed, offset, stationSpeed };
     const traveled = baseDistance * speed + offset;
+    this.motion = { elapsedMs, round: phase.round, speed, offset, stationSpeed, traveled };
 
     translate(this.middle, reduced ? 0 : -((traveled * .23) % SCENE.width));
     translate(this.near, reduced ? 0 : -((traveled * .54) % SCENE.width));
