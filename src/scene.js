@@ -2,10 +2,10 @@ const SCENE = { width: 1200, height: 420, railY: 309 };
 const TRAIN_RAIL_Y = 93;
 
 const vehicles = {
-  "ice-3": { width: 637, lampX: 627, lampY: 74, sway: .65 },
-  "classic-electric": { width: 526, lampX: 522, lampY: 69, sway: .9 },
-  "steam-train": { width: 490, lampX: 480, lampY: 62, sway: 1.1 },
-  "br-423": { width: 486, lampX: 481, lampY: 73.5, sway: .8 },
+  "ice-3": { width: 637, lengthScale: 1.17, lampX: 627, lampY: 74, sway: .65 },
+  "classic-electric": { width: 526, lengthScale: 1.1, lampX: 522, lampY: 69, sway: .9 },
+  "steam-train": { width: 490, lengthScale: 1, lampX: 480, lampY: 62, sway: 1.1 },
+  "br-423": { width: 486, lengthScale: 1.12, lampX: 481, lampY: 73.5, sway: .8 },
 };
 
 const landscapes = {
@@ -108,13 +108,14 @@ class JourneyScene {
   }
 
   fitTrain() {
-    const { width } = vehicles[this.settings.train];
+    const { width, lengthScale } = vehicles[this.settings.train];
     const { clientWidth, clientHeight } = this.element;
     const sceneWidth = Math.min(SCENE.width, clientWidth / Math.max(clientHeight, 1) * SCENE.height);
-    const scale = Math.max(.1, Math.min(.92, (sceneWidth - 40) / vehicles["ice-3"].width));
-    const x = (SCENE.width - width * scale) / 2;
+    const scale = Math.max(.1, Math.min(.88, (sceneWidth - 52) / (width * lengthScale)));
+    const scaleX = scale * lengthScale;
+    const x = (SCENE.width - width * scaleX) / 2;
     const y = SCENE.railY - TRAIN_RAIL_Y * scale;
-    this.trainPosition.setAttribute("transform", `translate(${x} ${y}) scale(${scale})`);
+    this.trainPosition.setAttribute("transform", `translate(${x} ${y}) scale(${scaleX} ${scale})`);
   }
 
   render(snapshot, workDurationMs) {

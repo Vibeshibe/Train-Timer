@@ -42,30 +42,44 @@ h2 { font-size: 1.22rem; font-weight: 730; letter-spacing: -.038em; }
   isolation: isolate;
   border-radius: 20px;
   aspect-ratio: 20 / 7;
-  background: #dcebe3;
-  --sky: #dcebe3;
-  --sun: #f2df9d;
-  --distance: #b6cbb7;
-  --middle: #9ab99d;
-  --near: #789f81;
-  --ground: #648771;
-  --shade: #476a5d;
-  --accent: #d7bd77;
+  background: #dcebe8;
+  --sky: #dcebe8;
+  --sun: #f2dfa7;
+  --distance: #bacbc5;
+  --ridge: #a7c0b1;
+  --middle: #94b29a;
+  --near: #80a383;
+  --ground: #658c74;
+  --shade: #52756e;
+  --tree: #537c65;
+  --tree-shadow: #426c57;
+  --field-light: #a2b68a;
+  --field-warm: #c0bc87;
+  --structure: #eef1e5;
 }
 
 .scene[data-landscape="mountains"] {
-  --sky: #dcebef;
-  --distance: #a9bec4;
+  --sky: #dcecf1;
+  --distance: #a8bdc6;
+  --ridge: #88a5aa;
+  --middle: #769b94;
+  --near: #789f8a;
+  --ground: #587f73;
+  --tree: #426d61;
+  --tree-shadow: #3b6259;
 }
 
 .scene[data-landscape="city"] {
-  --sky: #e1eaec;
-  --distance: #bdced3;
-  --middle: #a7bcc1;
-  --near: #8ca2a7;
-  --shade: #738c90;
-  --track-bed: #687f82;
-  --track-dark: #445b60;
+  --sky: #e3edf2;
+  --distance: #bed1d9;
+  --ridge: #9eb9c5;
+  --middle: #a5b8c2;
+  --shade: #718890;
+  --station-wall: #dad2c3;
+  --bridge-face: #a77a66;
+  --bridge-shadow: #886655;
+  --bridge-cap: #c0aaa0;
+  --bridge-detail: #98735f;
 }
 
 .scene[data-season="summer"]:where(:not([data-landscape="city"])) {
@@ -73,7 +87,8 @@ h2 { font-size: 1.22rem; font-weight: 730; letter-spacing: -.038em; }
   --near: #7d9a69;
   --ground: #729064;
   --shade: #547759;
-  --accent: #e3c986;
+  --field-light: #acb77d;
+  --field-warm: #cabe82;
 }
 
 .scene[data-season="autumn"]:where(:not([data-landscape="city"])) {
@@ -81,7 +96,10 @@ h2 { font-size: 1.22rem; font-weight: 730; letter-spacing: -.038em; }
   --near: #a18d60;
   --ground: #8a805e;
   --shade: #697653;
-  --accent: #edbb75;
+  --field-light: #c5bb8c;
+  --field-warm: #d9b17d;
+  --tree: #887c57;
+  --tree-shadow: #696f51;
 }
 
 .scene[data-season="winter"]:where(:not([data-landscape="city"])) {
@@ -89,18 +107,21 @@ h2 { font-size: 1.22rem; font-weight: 730; letter-spacing: -.038em; }
   --near: #d2ded7;
   --ground: #e0e9e0;
   --shade: #839c99;
-  --accent: #f1e2ac;
+  --field-light: #deebe4;
+  --field-warm: #c5d6cd;
+  --tree: #648781;
+  --tree-shadow: #727f7d;
 }
 
 .scene[data-season="winter"]:where([data-landscape="city"]) {
   --sky: #e5edf0;
   --middle: #b5c5c9;
-  --near: #a1b5b9;
-  --shade: #e0e9e5;
+  --bridge-cap: #c8d2d0;
+  --street: #b6c5c7;
 }
 
-.scene[data-season="autumn"]:where([data-landscape="city"]) { --sky: #eee8db; --near: #acada0; }
-.scene[data-season="summer"]:where([data-landscape="city"]) { --sky: #e2edf3; --near: #91a6a5; }
+.scene[data-season="autumn"]:where([data-landscape="city"]) { --sky: #eee8db; --street-wall: #bd9e8b; }
+.scene[data-season="summer"]:where([data-landscape="city"]) { --sky: #e2edf3; --street-wall: #bcc7bd; }
 
 .scene[data-weather="rain"][data-time="day"] { --sky: #9db2b8; --sun: #bdced0; }
 .scene[data-weather="snow"][data-time="day"] { --sky: #cadbe0; --sun: #e2e1cf; }
@@ -110,11 +131,22 @@ h2 { font-size: 1.22rem; font-weight: 730; letter-spacing: -.038em; }
   --sky: #a6a3ad;
   --sun: #efbf92;
   --distance: #919a9a;
+  --ridge: #7e8a8d;
   --middle: #777f83;
   --near: #647973;
   --ground: #62756c;
   --shade: #465f60;
+  --tree: #546b64;
+  --tree-shadow: #475f5d;
+  --field-light: #7d8878;
+  --field-warm: #938972;
   --snowcap: #d9d9d4;
+  --bridge-face: #8b7874;
+  --bridge-shadow: #6e6266;
+  --bridge-detail: #7c6c6a;
+  --bridge-cap: #928781;
+  --street-wall: #8f8581;
+  --street-roof: #776f73;
   --beacon-opacity: .6;
 }
 
@@ -122,11 +154,15 @@ h2 { font-size: 1.22rem; font-weight: 730; letter-spacing: -.038em; }
   --sky: #243952;
   --sun: #f0e9cc;
   --distance: #344e60;
+  --ridge: #3a5363;
   --middle: #3c5964;
   --near: #405d62;
   --ground: #314e53;
   --shade: #243e48;
-  --accent: #7e8e78;
+  --tree: #304e50;
+  --tree-shadow: #28434a;
+  --field-light: #526762;
+  --field-warm: #6a7160;
   --snowcap: #748a96;
   --structure: #728890;
   --station-wall: #728582;
@@ -135,6 +171,16 @@ h2 { font-size: 1.22rem; font-weight: 730; letter-spacing: -.038em; }
   --track-bed: #405760;
   --track-dark: #283f4c;
   --track-top: #83958f;
+  --platform-edge: #9c977b;
+  --water: #476e7c;
+  --street: #2b4350;
+  --street-wall: #50616a;
+  --street-roof: #46575e;
+  --city-glass: #a89977;
+  --bridge-face: #5a5c63;
+  --bridge-shadow: #414952;
+  --bridge-detail: #686773;
+  --bridge-cap: #697078;
   --beacon-opacity: 1;
 }
 
@@ -143,6 +189,8 @@ h2 { font-size: 1.22rem; font-weight: 730; letter-spacing: -.038em; }
   --near: #657e85;
   --ground: #72898e;
   --shade: #4e6a77;
+  --field-light: #788e8c;
+  --field-warm: #687f80;
 }
 
 .scene[data-time="night"][data-season="summer"]:where(:not([data-landscape="city"])) {
@@ -155,7 +203,8 @@ h2 { font-size: 1.22rem; font-weight: 730; letter-spacing: -.038em; }
   --middle: #525c5c;
   --near: #57605b;
   --ground: #494f4b;
-  --accent: #9b855c;
+  --field-light: #687367;
+  --field-warm: #877b5e;
 }
 
 .scene[data-time="night"], .scene[data-weather="rain"] {
@@ -167,9 +216,9 @@ h2 { font-size: 1.22rem; font-weight: 730; letter-spacing: -.038em; }
   --station-light: #f2cc83;
 }
 
-.scene-art { display: block; width: 100%; height: 100%; }
-.sky { fill: var(--sky); transition: fill 1.2s ease; }
-.sun { fill: var(--sun); transition: fill 1.2s ease, opacity .8s ease; }
+.scene-art { display: block; width: 100%; height: 100%; forced-color-adjust: none; }
+.sky { fill: var(--sky, #dcebe8); transition: fill 1.2s ease; }
+.sun { fill: var(--sun, #f2dfa7); transition: fill 1.2s ease, opacity .8s ease; }
 .stars, .fog, .headlight-beam { opacity: 0; transition: opacity .8s ease; }
 .clouds { opacity: .68; transition: opacity .8s ease; }
 .scene[data-time="night"][data-weather="clear"] .stars { opacity: .8; }
@@ -380,18 +429,29 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   .scene * { animation: none !important; transition: none !important; }
 }
 
-/* Landscapes artwork */
+/* Landscape artwork */
 .distance { fill: var(--distance, #b6cbb7); }
+.ridge { fill: var(--ridge, #a7c0b1); }
 .middle { fill: var(--middle, #93b398); }
 .near { fill: var(--near, #729a78); }
 .ground { fill: var(--ground, #5d806c); }
 .shade { fill: var(--shade, #40635a); }
-.accent { fill: var(--accent, #d7bd77); }
+.tree { fill: var(--tree, #537c65); }
+.tree-shadow { fill: var(--tree-shadow, #426c57); }
+.tree-trunk { fill: var(--shade, #4e685e); }
+.field-light { fill: var(--field-light, #a2b68a); }
+.field-warm { fill: var(--field-warm, #c0bc87); }
 .snowcap { fill: var(--snowcap, #eaf0e4); }
+.water { fill: var(--water, #79a5a9); }
+.rock { fill: var(--rock, #849c98); }
 .turbine { fill: var(--structure, #eef0dc); }
 .station-wall { fill: var(--station-wall, #e7d2a9); }
 .station-roof { fill: var(--station-roof, #846053); }
 .station-glass { fill: var(--station-glass, #527b75); }
+.station-platform { fill: var(--station-wall, #cbc7ad); }
+.platform-edge { fill: var(--platform-edge, #e0c581); }
+.structure-shadow { fill: var(--shade, #526a61); }
+.gable-shade { fill: #243e48; opacity: .17; }
 .station-light {
   fill: var(--station-light, #c7c8a7);
   filter: var(--lamp-glow, none);
@@ -399,9 +459,19 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .track-bed { fill: var(--track-bed, #8b8a75); }
 .track-dark { fill: var(--track-dark, #47615b); }
 .track-top { fill: var(--track-top, #d0d3bd); }
-.distance, .middle, .near, .ground, .shade, .accent, .snowcap,
-.turbine, .station-wall, .station-roof, .station-glass, .station-light,
-.track-bed, .track-dark, .track-top { transition: fill 1.2s ease; }
+.street { fill: var(--street, #87999e); }
+.street-wall { fill: var(--street-wall, #b6b0a4); }
+.street-roof { fill: var(--street-roof, #87999f); }
+.city-glass { fill: var(--city-glass, #7d959f); }
+.bridge-face { fill: var(--bridge-face, #a77a66); }
+.bridge-shadow { fill: var(--bridge-shadow, #886655); }
+.bridge-detail { fill: var(--bridge-detail, #98735f); }
+.bridge-cap { fill: var(--bridge-cap, #c0aaa0); }
+.distance, .ridge, .middle, .near, .ground, .shade, .field-light, .field-warm,
+.tree, .tree-shadow, .snowcap, .water, .turbine, .station-wall, .station-roof,
+.station-glass, .station-platform, .platform-edge, .station-light, .track-bed,
+.track-dark, .track-top, .street, .street-wall, .street-roof, .city-glass,
+.bridge-face, .bridge-shadow, .bridge-detail, .bridge-cap { transition: fill 1.2s ease; }
 .beacon {
   fill: #ff967a;
   opacity: var(--beacon-opacity, 0);
@@ -412,12 +482,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   0%, 55%, 100% { opacity: 0; }
   15%, 25% { opacity: var(--beacon-opacity, 0); }
 }
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none; }
-  .beacon { animation: none; }
-}
-
-/* Trains artwork */
+/* Train artwork */
 .running-gear { fill: #263639; }
 .train-window {
   fill: var(--train-window, #36535c);

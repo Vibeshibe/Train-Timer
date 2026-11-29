@@ -20,4 +20,4 @@ Choose an ICE 3, classic electric locomotive with three coaches, steam train, or
 
 The distant skyline stays fixed as the nearer terrain and track move at different speeds. The train sways gently at cruising speed and settles as it brakes into the station. With the system's reduced-motion setting on, the app leaves the scenery still and shows arrivals without parallax or sway.
 
-[Vehicle design review](design/vehicle-review.svg) · [Initial feasibility brief](feasibility.md)
+[Vehicle design review](design/vehicle-review.svg) · [Landscape references](design/landscapes.md) · [Initial feasibility brief](feasibility.md)
