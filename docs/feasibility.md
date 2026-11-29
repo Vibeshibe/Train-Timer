@@ -36,6 +36,8 @@ Honor the browser's reduced-motion preference. Keep countdown digits and the cur
 
 ## Review and implementation order
 
+The [vehicle design review](design/vehicle-review.svg) shows all four concepts at a shared rail height and includes a night lighting sample. The ICE 3 uses a shortened five-car silhouette for screen space. The classic electric and steam trains are period-inspired designs. The BR 423 keeps its four articulated cars. [Deutsche Bahn ICE 3 reference](https://www.deutschebahn.com/de/ICE-3-7033052) · [S-Bahn München vehicle reference](https://www.s-bahn-muenchen.de/de/ueber-uns/fahrzeuge)
+
 1. Review the four vehicle concepts with the user and adjust the silhouette, color and level of detail.
 2. Build the timer and one route with working station arrivals. Check short runs, pauses, background tab recovery and mobile scale.
 3. Add the other landscapes and environmental settings, then verify the static files under a hosted subdirectory.
