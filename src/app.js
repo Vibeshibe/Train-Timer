@@ -1,0 +1,184 @@
+import { JourneyTimer, buildSchedule, formatCountdown } from "./timer.js";
+import { JourneyScene, vehicles } from "./scene.js";
+
+const get = (id) => document.getElementById(id);
+
+const form = get("timer-form");
+const work = get("work-minutes");
+const rest = get("break-minutes");
+const rounds = get("rounds");
+const action = get("timer-action");
+const reset = get("timer-reset");
+const countdown = get("countdown");
+const phaseLabel = get("phase-label");
+const timerStatus = get("timer-status");
+const durationFields = get("duration-fields");
+const modeButtons = [...document.querySelectorAll("[data-mode]")];
+const trainOptions = [...document.querySelectorAll('[name="train"]')];
+const sceneFields = ["landscape", "lighting", "weather", "season"].map(get);
+const sceneryKey = "train-timer.scenery";
+
+const workByMode = { single: 25, sprints: 5 };
+const sprintSettings = { breakMinutes: 2, rounds: 2 };
+let mode = "single";
+let frame = null;
+let previousStatus = null;
+
+function readSchedule() {
+  return buildSchedule({
+    mode,
+    workSeconds: Math.round(work.valueAsNumber * 60),
+    breakSeconds: Math.round(rest.valueAsNumber * 60),
+    rounds: rounds.valueAsNumber,
+  });
+}
+
+const timer = new JourneyTimer(readSchedule());
+const scene = new JourneyScene(get("scene"), () => {
+  scene.fitTrain();
+  redraw();
+});
+
+const actions = {
+  ready: "Depart",
+  running: "Pause",
+  paused: "Resume",
+  complete: "Depart again",
+};
+
+const statusLabels = {
+  ready: "Ready",
+  paused: "Paused",
+  complete: "Complete",
+};
+
+function render(snapshot) {
+  const { status, phase, remainingMs } = snapshot;
+  const atBreak = phase.kind === "break";
+  const phaseMessage = mode === "sprints" ? `${atBreak ? "Break" : "Focus"} · Round ${phase.round} of ${rounds.value}`
+    : "Focus leg";
+
+  updateText(countdown, formatCountdown(remainingMs));
+  updateText(timerStatus, statusLabels[status] ?? (atBreak ? "At the platform" : "On the move"));
+  updateText(phaseLabel, status === "complete" ? "Journey complete"
+    : status === "ready" && mode === "single" ? "Ready to depart" : phaseMessage);
+
+  if (status !== previousStatus) {
+    const locked = status === "running" || status === "paused";
+    for (const button of modeButtons) button.disabled = locked;
+    durationFields.disabled = locked;
+    reset.disabled = status === "ready";
+    action.textContent = actions[status];
+    previousStatus = status;
+  }
+  scene.render(snapshot, timer.schedule.phases[0].endMs);
+}
+
+function updateText(element, value) {
+  if (element.textContent !== value) element.textContent = value;
+}
+
+function redraw() {
+  const snapshot = timer.snapshot();
+  render(snapshot);
+  if (snapshot.status === "running" && !document.hidden && frame === null) {
+    frame = requestAnimationFrame(() => {
+      frame = null;
+      redraw();
+    });
+  }
+}
+
+function applyMode() {
+  for (const button of modeButtons) button.setAttribute("aria-pressed", button.dataset.mode === mode);
+  const single = mode === "single";
+  get("sprint-fields").hidden = single;
+  get("work-label").textContent = single ? "Duration" : "Focus";
+  rest.disabled = single;
+  rounds.disabled = single;
+  work.value = workByMode[mode];
+  rest.value = sprintSettings.breakMinutes;
+  rounds.value = sprintSettings.rounds;
+}
+
+function applySceneSettings() {
+  const train = trainOptions.find(({ checked }) => checked).value;
+  const settings = { train, ...Object.fromEntries(sceneFields.map(({ id, value }) => [id, value])) };
+  scene.configure(settings);
+  redraw();
+  try {
+    localStorage.setItem(sceneryKey, JSON.stringify(settings));
+  } catch {
+    // Settings still work when storage is unavailable.
+  }
+}
+
+function restoreSceneSettings() {
+  try {
+    const settings = JSON.parse(localStorage.getItem(sceneryKey));
+    if (!settings || typeof settings !== "object") return;
+    for (const field of sceneFields) {
+      if ([...field.options].some(({ value }) => value === settings[field.id])) {
+        field.value = settings[field.id];
+      }
+    }
+    if (Object.hasOwn(vehicles, settings.train)) {
+      trainOptions.find(({ value }) => value === settings.train).checked = true;
+    }
+  } catch {
+    // The default settings cover unavailable or invalid storage.
+  }
+}
+
+for (const button of modeButtons) {
+  button.addEventListener("click", () => {
+    if (mode === button.dataset.mode) return;
+    mode = button.dataset.mode;
+    applyMode();
+    timer.reset(readSchedule());
+    redraw();
+  });
+}
+
+form.addEventListener("input", () => {
+  if (work.validity.valid) workByMode[mode] = work.valueAsNumber;
+  if (!rest.disabled && rest.validity.valid) sprintSettings.breakMinutes = rest.valueAsNumber;
+  if (!rounds.disabled && rounds.validity.valid) sprintSettings.rounds = rounds.valueAsNumber;
+  if (!form.checkValidity()) return;
+  timer.reset(readSchedule());
+  redraw();
+});
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const { status } = timer.snapshot();
+  if (status === "running") {
+    timer.pause();
+  } else {
+    if (status === "ready" || status === "complete") timer.reset(readSchedule());
+    timer.start();
+  }
+  redraw();
+});
+
+reset.addEventListener("click", () => {
+  applyMode();
+  timer.reset(readSchedule());
+  redraw();
+});
+
+for (const control of [...sceneFields, ...trainOptions]) {
+  control.addEventListener("change", applySceneSettings);
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && frame !== null) {
+    cancelAnimationFrame(frame);
+    frame = null;
+  }
+  if (!document.hidden) redraw();
+});
+
+applyMode();
+restoreSceneSettings();
+applySceneSettings();

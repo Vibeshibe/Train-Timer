@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f2e9">
+  <meta name="description" content="A focus timer that takes you on a train journey.">
+  <title>Train Timer</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand">
+        <img class="brand-mark" src="./assets/icon.svg" alt="" width="40" height="40">
+        <h1>Train Timer</h1>
+      </div>
+    </header>
+
+    <section class="journey" aria-label="Train journey">
+      <div class="scene" id="scene">
+        <svg class="scene-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="rain-pattern" width="112" height="97" patternUnits="userSpaceOnUse"
+                     patternTransform="rotate(17)">
+              <path d="M8 2h1v20H8zM30 55h1v17h-1zM61 28h1v13h-1zM86 76h1v19h-1zM100 15h1v16h-1z"
+                    fill="#e3f2ef"/>
+            </pattern>
+            <pattern id="snow-pattern" width="123" height="101" patternUnits="userSpaceOnUse">
+              <g fill="#f5f7ef">
+                <circle cx="11" cy="18" r="2"/>
+                <circle cx="42" cy="62" r="1.5"/>
+                <circle cx="73" cy="14" r="1.5"/>
+                <circle cx="91" cy="86" r="2"/>
+                <circle cx="112" cy="43" r="1.4"/>
+              </g>
+            </pattern>
+          </defs>
+          <rect class="sky" width="1200" height="420"/>
+          <g class="stars" fill="#f3ebcf">
+            <circle cx="57" cy="82" r="1.5"/><circle cx="134" cy="144" r="2"/>
+            <circle cx="231" cy="59" r="1.3"/><circle cx="314" cy="111" r="1"/>
+            <circle cx="445" cy="66" r="1.7"/><circle cx="516" cy="132" r="1.5"/>
+            <circle cx="644" cy="52" r="1.2"/><circle cx="751" cy="115" r="1.6"/>
+            <circle cx="837" cy="66" r="1.5"/><circle cx="902" cy="136" r="1.2"/>
+            <circle cx="1038" cy="78" r="1.5"/><circle cx="1113" cy="119" r="1.2"/>
+          </g>
+          <circle class="sun" cx="923" cy="93" r="35"/>
+          <g class="clouds" fill="#eef0dd">
+            <path d="M188 117Q196 104 215 105Q226 89 251 95Q269 96 274 111Q301 111 309 117Z"/>
+            <path d="M539 80Q549 71 563 72Q571 58 587 60Q603 60 611 73Q629 72 638 80Z"/>
+          </g>
+
+          <use id="horizon" href="./assets/landscapes.svg#hills-horizon"/>
+          <g id="middle-layer">
+            <use href="./assets/landscapes.svg#hills-middle"/>
+            <use href="./assets/landscapes.svg#hills-middle" x="1200"/>
+          </g>
+          <g id="near-layer">
+            <use href="./assets/landscapes.svg#hills-near"/>
+            <use href="./assets/landscapes.svg#hills-near" x="1200"/>
+          </g>
+          <g id="platforms">
+            <use id="platform-current" href="./assets/landscapes.svg#hills-station"/>
+            <use id="platform-next" href="./assets/landscapes.svg#hills-station"/>
+          </g>
+          <g class="ground">
+            <use id="rail-base" href="./assets/landscapes.svg#hills-rail"/>
+            <g id="rail-details">
+              <use href="./assets/landscapes.svg#hills-front"/>
+              <use href="./assets/landscapes.svg#hills-front" x="1200"/>
+            </g>
+          </g>
+          <use id="rail-top" href="./assets/landscapes.svg#rails"/>
+          <g id="train-position">
+            <g id="train-suspension">
+              <path id="headlight-beam" class="headlight-beam" fill="#f6d98f"/>
+              <path class="steam-plume" d="M445 22Q438 14 419 13Q403 12 394 1Q385-10 363-9Q371-19 388-18Q408-18 417-4Q425 6 438 9Q450 12 453 22Z"/>
+              <use id="train" href="./assets/trains.svg#ice-3"/>
+            </g>
+          </g>
+          <g class="fog" fill="#e6eeeb">
+            <path d="M0 227Q158 197 342 219T752 218T1200 209V274Q997 251 798 272T374 260T0 275Z"/>
+            <path d="M0 315Q202 298 379 323T803 310T1200 320V373H0Z" opacity=".52"/>
+          </g>
+          <rect class="rain weather-particles" x="-230" y="-220" width="1730" height="860" fill="url(#rain-pattern)"/>
+          <rect class="snow weather-particles" x="-230" y="-220" width="1730" height="860" fill="url(#snow-pattern)"/>
+        </svg>
+        <div class="scene-overlays">
+          <div class="scene-pill">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5a6 6 0 0 0-6 6c0 4 6 10.7 6 10.7s6-6.7 6-10.7a6 6 0 0 0-6-6Zm0 8.3a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6Z" fill="currentColor"/></svg>
+            <span id="scene-location">Alderfield Station</span>
+          </div>
+          <span class="scene-pill scene-light" id="scene-light">Daylight</span>
+        </div>
+        <div class="route-progress" aria-hidden="true"><div id="progress-fill"></div></div>
+      </div>
+    </section>
+
+    <div class="control-grid">
+      <section class="panel timer-panel" aria-labelledby="timer-heading">
+        <div class="panel-heading">
+          <h2 id="timer-heading">Focus timer</h2>
+          <span id="timer-status" class="timer-status" aria-live="polite">Ready</span>
+        </div>
+        <div class="mode-picker" role="group" aria-label="Timer mode">
+          <button type="button" data-mode="single" aria-pressed="true">Single timer</button>
+          <button type="button" data-mode="sprints" aria-pressed="false">Sprints</button>
+        </div>
+        <form id="timer-form">
+          <div class="phase-display">
+            <div id="countdown" class="countdown" role="timer" aria-label="Time remaining">25:00</div>
+            <p id="phase-label" class="phase-label" aria-live="polite">Ready to depart</p>
+          </div>
+          <fieldset id="duration-fields" class="duration-fields">
+            <legend class="sr-only">Session length</legend>
+            <label class="field">
+              <span id="work-label">Duration</span>
+              <span class="number-field"><input id="work-minutes" type="number" min="0.1" max="180" step="0.1" value="25" required aria-describedby="work-unit"><span id="work-unit">min</span></span>
+            </label>
+            <div class="sprint-fields" id="sprint-fields" hidden>
+              <label class="field">
+                <span>Break</span>
+                <span class="number-field"><input id="break-minutes" type="number" min="0.1" max="60" step="0.1" value="2" required aria-describedby="break-unit"><span id="break-unit">min</span></span>
+              </label>
+              <label class="field">
+                <span>Rounds</span>
+                <span class="number-field"><input id="rounds" type="number" min="1" max="24" step="1" value="2" required></span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="timer-actions">
+            <button type="submit" class="primary" id="timer-action">Depart</button>
+            <button type="button" class="secondary reset" id="timer-reset" disabled>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6.3 6.3 0 1 1 .4 5.3M4 8V3.5M4 8h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Reset
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel settings-panel" aria-labelledby="setting-heading">
+        <div class="panel-heading"><h2 id="setting-heading">Set the scene</h2></div>
+        <fieldset class="vehicle-picker">
+          <legend>Train</legend>
+          <div class="vehicle-grid">
+            <label class="vehicle-option">
+              <input type="radio" name="train" value="ice-3" checked>
+              <span class="vehicle-tile"><svg viewBox="452 38 190 62" aria-hidden="true"><use href="./assets/trains.svg#ice-3"/></svg><span>ICE 3</span></span>
+            </label>
+            <label class="vehicle-option">
+              <input type="radio" name="train" value="classic-electric">
+              <span class="vehicle-tile"><svg viewBox="338 13 193 87" aria-hidden="true"><use href="./assets/trains.svg#classic-electric"/></svg><span>Classic electric</span></span>
+            </label>
+            <label class="vehicle-option">
+              <input type="radio" name="train" value="steam-train">
+              <span class="vehicle-tile"><svg viewBox="294 15 202 85" aria-hidden="true"><use href="./assets/trains.svg#steam-train"/></svg><span>Steam</span></span>
+            </label>
+            <label class="vehicle-option">
+              <input type="radio" name="train" value="br-423">
+              <span class="vehicle-tile"><svg viewBox="295 31 197 69" aria-hidden="true"><use href="./assets/trains.svg#br-423"/></svg><span>S-Bahn BR 423</span></span>
+            </label>
+          </div>
+        </fieldset>
+        <div class="setting-fields">
+          <label class="field">
+            <span>Landscape</span>
+            <select id="landscape">
+              <option value="hills">Windmill country</option><option value="mountains">Alpine valley</option><option value="city">City viaduct</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Light</span>
+            <select id="lighting">
+              <option value="day">Daylight</option><option value="cycle">Day and night</option><option value="night">Night</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Weather</span>
+            <select id="weather">
+              <option value="clear">Clear</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="fog">Fog</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Season</span>
+            <select id="season">
+              <option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </div>
+    <noscript><p>Enable JavaScript to start a train journey.</p></noscript>
+  </main>
+</body>
+</html>
