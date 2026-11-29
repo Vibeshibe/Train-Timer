@@ -1,4 +1,4 @@
-export function buildSchedule({ mode, workSeconds, breakSeconds, rounds }) {
+function buildSchedule({ mode, workSeconds, breakSeconds, rounds }) {
   const phases = [];
   let totalMs = 0;
 
@@ -20,7 +20,7 @@ export function buildSchedule({ mode, workSeconds, breakSeconds, rounds }) {
   return { phases, totalMs };
 }
 
-export class JourneyTimer {
+class JourneyTimer {
   constructor(schedule, now = Date.now) {
     this.now = now;
     this.reset(schedule);
@@ -70,7 +70,7 @@ export class JourneyTimer {
   }
 }
 
-export function formatCountdown(milliseconds) {
+function formatCountdown(milliseconds) {
   const totalSeconds = Math.ceil(milliseconds / 1000);
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;

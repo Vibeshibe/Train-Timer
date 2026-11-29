@@ -1,14 +1,14 @@
 const SCENE = { width: 1200, height: 420, railY: 309 };
 const TRAIN_RAIL_Y = 93;
 
-export const vehicles = {
+const vehicles = {
   "ice-3": { width: 637, lampX: 627, lampY: 74, sway: .65 },
   "classic-electric": { width: 526, lampX: 522, lampY: 69, sway: .9 },
   "steam-train": { width: 490, lampX: 480, lampY: 62, sway: 1.1 },
   "br-423": { width: 486, lampX: 481, lampY: 73.5, sway: .8 },
 };
 
-export const landscapes = {
+const landscapes = {
   hills: { stations: ["Alderfield", "Birchmere", "Wrenford", "Windmill Halt", "Meadowbank", "Willow Bend"] },
   mountains: { stations: ["Pinecrest", "Silver Pass", "Glacier Lake", "Fir Valley", "High Tarn", "Copper Ridge"] },
   city: { stations: ["Westbridge", "Glassmarket", "Central", "Riverside", "Eastgate", "North Quay"] },
@@ -44,8 +44,8 @@ function travelAlongLeg(progress, durationMs) {
   return { distance, traveled: maxSpeed * (progress - ramp / 2), speed: 1 };
 }
 
-function setUse(element, file, id) {
-  element.setAttribute("href", `./assets/${file}.svg#${id}`);
+function setUse(element, id) {
+  element.setAttribute("href", `#${id}`);
 }
 
 function translate(element, x) {
@@ -57,7 +57,7 @@ function placePlatform(element, x, show) {
   translate(element, x);
 }
 
-export class JourneyScene {
+class JourneyScene {
   constructor(element, onViewportChange) {
     this.element = element;
     const find = (id) => element.querySelector(`#${id}`);
@@ -90,18 +90,18 @@ export class JourneyScene {
     this.element.dataset.weather = weather;
 
     if (landscape !== previous?.landscape) {
-      setUse(this.horizon, "landscapes", `${landscape}-horizon`);
-      setUse(this.railBase, "landscapes", `${landscape}-rail`);
+      setUse(this.horizon, `${landscape}-horizon`);
+      setUse(this.railBase, `${landscape}-rail`);
       for (const platform of [this.platformCurrent, this.platformNext]) {
-        setUse(platform, "landscapes", `${landscape}-station`);
+        setUse(platform, `${landscape}-station`);
       }
       for (const [layer, suffix] of [[this.middle, "middle"], [this.near, "near"], [this.railDetails, "front"]]) {
-        for (const tile of layer.children) setUse(tile, "landscapes", `${landscape}-${suffix}`);
+        for (const tile of layer.children) setUse(tile, `${landscape}-${suffix}`);
       }
     }
     if (train !== previous?.train) {
       const { lampX, lampY } = vehicles[train];
-      setUse(this.train, "trains", train);
+      setUse(this.train, train);
       this.beam.setAttribute("d", `M${lampX} ${lampY - 1}l174 13v9L${lampX} ${lampY + 1}Z`);
     }
     this.fitTrain();

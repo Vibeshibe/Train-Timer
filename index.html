@@ -8,7 +8,12 @@
   <title>Train Timer</title>
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/styles.css">
-  <script type="module" src="./src/app.js"></script>
+  <!-- Same-document SVG references and deferred scripts work from local files as well as HTTP. -->
+  <script defer src="./assets/landscapes.js"></script>
+  <script defer src="./assets/trains.js"></script>
+  <script defer src="./src/timer.js"></script>
+  <script defer src="./src/scene.js"></script>
+  <script defer src="./src/app.js"></script>
 </head>
 <body>
   <main class="shell">
@@ -22,6 +27,8 @@
     <section class="journey" aria-label="Train journey">
       <div class="scene" id="scene">
         <svg class="scene-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs id="landscapes-art"></defs>
+          <defs id="trains-art"></defs>
           <defs>
             <pattern id="rain-pattern" width="112" height="97" patternUnits="userSpaceOnUse"
                      patternTransform="rotate(17)">
@@ -53,32 +60,32 @@
             <path d="M539 80Q549 71 563 72Q571 58 587 60Q603 60 611 73Q629 72 638 80Z"/>
           </g>
 
-          <use id="horizon" href="./assets/landscapes.svg#hills-horizon"/>
+          <use id="horizon" href="#hills-horizon"/>
           <g id="middle-layer">
-            <use href="./assets/landscapes.svg#hills-middle"/>
-            <use href="./assets/landscapes.svg#hills-middle" x="1200"/>
+            <use href="#hills-middle"/>
+            <use href="#hills-middle" x="1200"/>
           </g>
           <g id="near-layer">
-            <use href="./assets/landscapes.svg#hills-near"/>
-            <use href="./assets/landscapes.svg#hills-near" x="1200"/>
+            <use href="#hills-near"/>
+            <use href="#hills-near" x="1200"/>
           </g>
           <g id="platforms">
-            <use id="platform-current" href="./assets/landscapes.svg#hills-station"/>
-            <use id="platform-next" href="./assets/landscapes.svg#hills-station"/>
+            <use id="platform-current" href="#hills-station"/>
+            <use id="platform-next" href="#hills-station"/>
           </g>
           <g class="ground">
-            <use id="rail-base" href="./assets/landscapes.svg#hills-rail"/>
+            <use id="rail-base" href="#hills-rail"/>
             <g id="rail-details">
-              <use href="./assets/landscapes.svg#hills-front"/>
-              <use href="./assets/landscapes.svg#hills-front" x="1200"/>
+              <use href="#hills-front"/>
+              <use href="#hills-front" x="1200"/>
             </g>
           </g>
-          <use id="rail-top" href="./assets/landscapes.svg#rails"/>
+          <use id="rail-top" href="#rails"/>
           <g id="train-position">
             <g id="train-suspension">
               <path id="headlight-beam" class="headlight-beam" fill="#f6d98f"/>
               <path class="steam-plume" d="M445 22Q438 14 419 13Q403 12 394 1Q385-10 363-9Q371-19 388-18Q408-18 417-4Q425 6 438 9Q450 12 453 22Z"/>
-              <use id="train" href="./assets/trains.svg#ice-3"/>
+              <use id="train" href="#ice-3"/>
             </g>
           </g>
           <g class="fog" fill="#e6eeeb">
@@ -148,19 +155,19 @@
           <div class="vehicle-grid">
             <label class="vehicle-option">
               <input type="radio" name="train" value="ice-3" checked>
-              <span class="vehicle-tile"><svg viewBox="452 38 190 62" aria-hidden="true"><use href="./assets/trains.svg#ice-3"/></svg><span>ICE 3</span></span>
+              <span class="vehicle-tile"><svg viewBox="452 38 190 62" aria-hidden="true"><use href="#ice-3"/></svg><span>ICE 3</span></span>
             </label>
             <label class="vehicle-option">
               <input type="radio" name="train" value="classic-electric">
-              <span class="vehicle-tile"><svg viewBox="338 13 193 87" aria-hidden="true"><use href="./assets/trains.svg#classic-electric"/></svg><span>Classic electric</span></span>
+              <span class="vehicle-tile"><svg viewBox="338 13 193 87" aria-hidden="true"><use href="#classic-electric"/></svg><span>Classic electric</span></span>
             </label>
             <label class="vehicle-option">
               <input type="radio" name="train" value="steam-train">
-              <span class="vehicle-tile"><svg viewBox="294 15 202 85" aria-hidden="true"><use href="./assets/trains.svg#steam-train"/></svg><span>Steam</span></span>
+              <span class="vehicle-tile"><svg viewBox="294 15 202 85" aria-hidden="true"><use href="#steam-train"/></svg><span>Steam</span></span>
             </label>
             <label class="vehicle-option">
               <input type="radio" name="train" value="br-423">
-              <span class="vehicle-tile"><svg viewBox="295 31 197 69" aria-hidden="true"><use href="./assets/trains.svg#br-423"/></svg><span>S-Bahn BR 423</span></span>
+              <span class="vehicle-tile"><svg viewBox="295 31 197 69" aria-hidden="true"><use href="#br-423"/></svg><span>S-Bahn BR 423</span></span>
             </label>
           </div>
         </fieldset>

@@ -1,6 +1,6 @@
 # Using Train Timer
 
-From the project root, serve the files over HTTP.
+Open `index.html` directly to run the app from a local checkout. To preview it over HTTP, run this from the project root.
 
 ```sh
 python3 -m http.server 8000

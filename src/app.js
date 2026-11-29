@@ -1,6 +1,3 @@
-import { JourneyTimer, buildSchedule, formatCountdown } from "./timer.js";
-import { JourneyScene, vehicles } from "./scene.js";
-
 const get = (id) => document.getElementById(id);
 
 const form = get("timer-form");

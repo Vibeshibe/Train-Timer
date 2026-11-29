@@ -379,3 +379,52 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 @media (prefers-reduced-motion: reduce) {
   .scene * { animation: none !important; transition: none !important; }
 }
+
+/* Landscapes artwork */
+.distance { fill: var(--distance, #b6cbb7); }
+.middle { fill: var(--middle, #93b398); }
+.near { fill: var(--near, #729a78); }
+.ground { fill: var(--ground, #5d806c); }
+.shade { fill: var(--shade, #40635a); }
+.accent { fill: var(--accent, #d7bd77); }
+.snowcap { fill: var(--snowcap, #eaf0e4); }
+.turbine { fill: var(--structure, #eef0dc); }
+.station-wall { fill: var(--station-wall, #e7d2a9); }
+.station-roof { fill: var(--station-roof, #846053); }
+.station-glass { fill: var(--station-glass, #527b75); }
+.station-light {
+  fill: var(--station-light, #c7c8a7);
+  filter: var(--lamp-glow, none);
+}
+.track-bed { fill: var(--track-bed, #8b8a75); }
+.track-dark { fill: var(--track-dark, #47615b); }
+.track-top { fill: var(--track-top, #d0d3bd); }
+.distance, .middle, .near, .ground, .shade, .accent, .snowcap,
+.turbine, .station-wall, .station-roof, .station-glass, .station-light,
+.track-bed, .track-dark, .track-top { transition: fill 1.2s ease; }
+.beacon {
+  fill: #ff967a;
+  opacity: var(--beacon-opacity, 0);
+  animation: beacon 3.4s ease-in-out infinite;
+}
+.beacon-alternate { animation-delay: -1.5s; }
+@keyframes beacon {
+  0%, 55%, 100% { opacity: 0; }
+  15%, 25% { opacity: var(--beacon-opacity, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none; }
+  .beacon { animation: none; }
+}
+
+/* Trains artwork */
+.running-gear { fill: #263639; }
+.train-window {
+  fill: var(--train-window, #36535c);
+  filter: var(--window-glow, none);
+}
+.train-lamp {
+  fill: var(--train-lamp, #e4d7b8);
+  filter: var(--lamp-glow, none);
+}
+.rear-cab { --train-lamp: var(--rear-lamp, #e4d7b8); }
