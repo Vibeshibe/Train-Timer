@@ -2,9 +2,11 @@ document.getElementById("landscapes-art").insertAdjacentHTML("beforeend", `
   <!-- Repeating scenery tiles are 1200 units wide. Wheel contact is at y=309. -->
   <g id="turbine">
     <path d="M-1.7 0H1.7L4.8 78H-4.8Z" class="turbine"/>
-    <path d="M0 0L-34-19Q-41-24-35-23L0-4Z
-             M0 0L11-38Q14-47 15-40L4 1Z
-             M0 0L28 30Q34 37 29 34L-1 4Z" class="turbine"/>
+    <g class="turbine-rotor">
+      <path d="M0 0L-34-19Q-41-24-35-23L0-4Z
+               M0 0L11-38Q14-47 15-40L4 1Z
+               M0 0L28 30Q34 37 29 34L-1 4Z" class="turbine"/>
+    </g>
     <circle r="4" class="turbine"/>
     <circle cy="-4" r="2" class="beacon"/>
   </g>
@@ -63,9 +65,9 @@ document.getElementById("landscapes-art").insertAdjacentHTML("beforeend", `
              C602 156 635 200 715 194C789 188 838 156 914 150C1019 141 1086 187 1200 211V309H0Z" class="distance"/>
     <path d="M0 251C114 229 187 208 282 224S433 222 499 196S619 204 675 211
              C786 225 843 172 932 170C1031 168 1082 205 1200 219V309H0Z" class="ridge"/>
-    <use href="#turbine" transform="translate(852 124) scale(.46)"/>
-    <use href="#turbine" transform="translate(911 100) scale(.66)"/>
-    <use href="#turbine" transform="translate(981 112) scale(.55)"/>
+    <use href="#turbine" transform="translate(672 149) scale(.61)" style="--rotor-offset: -2s"/>
+    <use href="#turbine" transform="translate(866 116) scale(.55)" style="--rotor-offset: -6s"/>
+    <use href="#turbine" transform="translate(945 102) scale(.66)" style="--rotor-offset: -9s"/>
     <use href="#radio-tower" transform="translate(518 137) scale(.49)"/>
   </g>
   <g id="hills-middle">
@@ -205,9 +207,14 @@ document.getElementById("landscapes-art").insertAdjacentHTML("beforeend", `
     <path d="M0 401H1200V404H0Z" class="station-platform"/>
   </g>
   <g id="city-station">
+    <path d="M312 304H888V330H312Z" class="bridge-face"/>
+    <path d="M301 304H899V315H301Z" class="bridge-cap"/>
+    <path d="M312 324H888V330H312Z" class="bridge-shadow"/>
     <use href="#platform"/>
-    <path d="M470 264H474V298H470Z M560 264H564V298H560Z
-             M642 264H646V298H642Z M728 264H732V298H728Z" class="track-dark"/>
+    <path d="M490 264H710V300H490Z" class="station-wall"/>
+    <path d="M502 273H698V297H502Z" class="station-glass"/>
+    <path d="M469 264H475V302H469Z M554 264H560V302H554Z
+             M640 264H646V302H640Z M725 264H731V302H725Z" class="track-dark"/>
     <path d="M447 262Q473 248 512 248H691Q732 248 752 262V266H447Z" class="station-glass"/>
     <path d="M447 262H752V266H447Z" class="track-dark"/>
     <path d="M477 266H723V269H477Z" class="station-light"/>
@@ -264,7 +271,8 @@ document.getElementById("landscapes-art").insertAdjacentHTML("beforeend", `
     <path d="M145 367L162 369L175 384L150 380Z M801 360L814 359L832 378L808 373Z" class="snowcap"/>
   </g>
   <g id="bridge-arch">
-    <path d="M0 329H150V420H128V388C128 359 103 338 75 338S22 359 22 388V420H0Z" class="bridge-face"/>
+    <!-- Overlap each pier so fractional scroll positions cannot expose the tile boundary. -->
+    <path d="M-1 328H151V420H128V388C128 359 103 338 75 338S22 359 22 388V420H-1Z" class="bridge-face"/>
     <path d="M14 420V388C14 355 42 331 75 331S136 355 136 388V420H128V388
              C128 359 103 338 75 338S22 359 22 388V420Z" class="bridge-shadow"/>
     <path d="M0 346H14V349H0Z M0 369H14V371H0Z M139 357H150V359H139Z

@@ -2,10 +2,10 @@ const SCENE = { width: 1200, height: 420, railY: 309 };
 const TRAIN_RAIL_Y = 93;
 
 const vehicles = {
-  "ice-3": { width: 637, lengthScale: 1.17, lampX: 627, lampY: 74, sway: .65 },
-  "classic-electric": { width: 526, lengthScale: 1.1, lampX: 522, lampY: 69, sway: .9 },
-  "steam-train": { width: 490, lengthScale: 1, lampX: 480, lampY: 62, sway: 1.1 },
-  "br-423": { width: 486, lengthScale: 1.12, lampX: 481, lampY: 73.5, sway: .8 },
+  "ice-3": { width: 637, lengthScale: 1.17, lampX: 627, lampY: 74, sway: .65, speed: 4 },
+  "classic-electric": { width: 526, lengthScale: 1.1, lampX: 522, lampY: 69, sway: .9, speed: 3 },
+  "steam-train": { width: 490, lengthScale: 1, lampX: 480, lampY: 62, sway: 1.1, speed: 1 },
+  "br-423": { width: 486, lengthScale: 1.12, lampX: 481, lampY: 73.5, sway: .8, speed: 2 },
 };
 
 const landscapes = {
@@ -75,6 +75,7 @@ class JourneyScene {
     this.location = find("scene-location");
     this.lightingLabel = find("scene-light");
     this.progressBar = find("progress-fill");
+    this.motion = { elapsedMs: 0, round: 0, speed: 1, offset: 0, stationSpeed: 1 };
     this.reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     this.reducedMotion.addEventListener("change", onViewportChange);
     new ResizeObserver(onViewportChange).observe(element);
@@ -102,7 +103,7 @@ class JourneyScene {
     if (train !== previous?.train) {
       const { lampX, lampY } = vehicles[train];
       setUse(this.train, train);
-      this.beam.setAttribute("d", `M${lampX} ${lampY - 1}l174 13v9L${lampX} ${lampY + 1}Z`);
+      this.beam.setAttribute("d", `M${lampX} ${lampY - 2}l230 -28v65L${lampX} ${lampY + 2}Z`);
     }
     this.fitTrain();
   }
@@ -119,20 +120,29 @@ class JourneyScene {
   }
 
   render(snapshot, workDurationMs) {
-    const { phase, phaseElapsedMs, progress, status } = snapshot;
-    const { landscape, lighting, weather } = this.settings;
+    const { phase, phaseElapsedMs, elapsedMs, progress, status } = snapshot;
+    const { landscape, lighting, train, weather } = this.settings;
     const parked = phase.kind === "break" || status === "complete";
     const legProgress = parked ? 1 : phaseElapsedMs / workDurationMs;
     const leg = travelAlongLeg(legProgress, workDurationMs);
-    const traveled = (phase.round - 1) * leg.distance + leg.traveled;
+    const baseDistance = (phase.round - 1) * leg.distance + leg.traveled;
     const reduced = this.reducedMotion.matches;
+    const { speed } = vehicles[train];
+    const previous = this.motion;
+    const newJourney = status === "ready" || elapsedMs < previous.elapsedMs;
+    // Keep the visible terrain in place when the rider changes trains mid-journey.
+    const offset = newJourney ? 0 : previous.offset + baseDistance * (previous.speed - speed);
+    const newLeg = newJourney || phase.round !== previous.round || legProgress === 0;
+    const stationSpeed = newLeg ? speed : previous.stationSpeed;
+    this.motion = { elapsedMs, round: phase.round, speed, offset, stationSpeed };
+    const traveled = baseDistance * speed + offset;
 
     translate(this.middle, reduced ? 0 : -((traveled * .23) % SCENE.width));
     translate(this.near, reduced ? 0 : -((traveled * .54) % SCENE.width));
     translate(this.railDetails, reduced ? 0 : -(traveled % SCENE.width));
-    placePlatform(this.platformCurrent, -leg.traveled, !reduced || legProgress === 0);
-    placePlatform(this.platformNext, leg.distance - leg.traveled, !reduced || parked);
-    this.renderSuspension(reduced ? 0 : leg.speed, traveled);
+    placePlatform(this.platformCurrent, -leg.traveled * stationSpeed, !reduced || legProgress === 0);
+    placePlatform(this.platformNext, (leg.distance - leg.traveled) * stationSpeed, !reduced || parked);
+    this.renderSuspension(reduced ? 0 : leg.speed, baseDistance);
 
     const daylight = timeOfDay(lighting, progress);
     const palette = daylight === "dawn" ? "dusk" : daylight;

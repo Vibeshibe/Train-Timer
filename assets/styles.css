@@ -56,6 +56,7 @@ h2 { font-size: 1.22rem; font-weight: 730; letter-spacing: -.038em; }
   --field-light: #a2b68a;
   --field-warm: #c0bc87;
   --structure: #eef1e5;
+  --fog-color: #d5e5e2;
 }
 
 .scene[data-landscape="mountains"] {
@@ -148,6 +149,7 @@ h2 { font-size: 1.22rem; font-weight: 730; letter-spacing: -.038em; }
   --street-wall: #8f8581;
   --street-roof: #776f73;
   --beacon-opacity: .6;
+  --fog-color: #b7bbc4;
 }
 
 .scene[data-time="night"] {
@@ -182,6 +184,7 @@ h2 { font-size: 1.22rem; font-weight: 730; letter-spacing: -.038em; }
   --bridge-detail: #686773;
   --bridge-cap: #697078;
   --beacon-opacity: 1;
+  --fog-color: #5a7384;
 }
 
 .scene[data-time="night"][data-season="winter"] {
@@ -219,15 +222,24 @@ h2 { font-size: 1.22rem; font-weight: 730; letter-spacing: -.038em; }
 .scene-art { display: block; width: 100%; height: 100%; forced-color-adjust: none; }
 .sky { fill: var(--sky, #dcebe8); transition: fill 1.2s ease; }
 .sun { fill: var(--sun, #f2dfa7); transition: fill 1.2s ease, opacity .8s ease; }
-.stars, .fog, .headlight-beam { opacity: 0; transition: opacity .8s ease; }
+.stars, .fog-depth, .fog-wisps, .headlight-beam { opacity: 0; transition: opacity .8s ease; }
 .clouds { opacity: .68; transition: opacity .8s ease; }
 .scene[data-time="night"][data-weather="clear"] .stars { opacity: .8; }
 .scene[data-time="night"] .clouds { opacity: .1; }
 .scene[data-time="night"]:not([data-weather="clear"]) .clouds { opacity: .2; }
 .scene:not([data-weather="clear"]) .sun { opacity: .38; }
-.scene[data-weather="fog"] .fog { opacity: .56; }
-.scene[data-weather="rain"] .headlight-beam { opacity: .21; }
-.scene[data-time="night"] .headlight-beam { opacity: .34; }
+.fog-color { stop-color: var(--fog-color); }
+#horizon, #middle-layer, #near-layer { transition: opacity .8s ease; }
+.scene[data-weather="fog"] #horizon { opacity: .47; }
+.scene[data-weather="fog"] #middle-layer { opacity: .7; }
+.scene[data-weather="fog"] #near-layer { opacity: .88; }
+.scene[data-weather="fog"] .fog-depth { opacity: .82; }
+.scene[data-weather="fog"] .fog-wisps { opacity: .66; }
+.scene[data-weather="fog"] .fog-drift { animation: fog-drift 24s ease-in-out infinite alternate; }
+.scene[data-weather="fog"] .fog-drift-late { animation-delay: -13s; }
+@keyframes fog-drift { to { transform: translateX(86px); } }
+.scene[data-weather="rain"] .headlight-beam { opacity: .42; }
+.scene[data-time="night"] .headlight-beam { opacity: .61; }
 .scene[data-time="night"] #train { filter: brightness(.85); }
 .steam-plume { display: none; fill: #f0efde; opacity: .72; }
 .scene[data-train="steam-train"] .steam-plume { display: block; }
@@ -445,6 +457,9 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .water { fill: var(--water, #79a5a9); }
 .rock { fill: var(--rock, #849c98); }
 .turbine { fill: var(--structure, #eef0dc); }
+.turbine-rotor { animation: rotor-turn var(--rotor-period, 15s) linear var(--rotor-offset, 0s) infinite; }
+.scene[data-weather="rain"] { --rotor-period: 10s; }
+@keyframes rotor-turn { to { transform: rotate(360deg); } }
 .station-wall { fill: var(--station-wall, #e7d2a9); }
 .station-roof { fill: var(--station-roof, #846053); }
 .station-glass { fill: var(--station-glass, #527b75); }

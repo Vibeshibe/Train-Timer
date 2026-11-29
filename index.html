@@ -44,6 +44,22 @@
                 <circle cx="112" cy="43" r="1.4"/>
               </g>
             </pattern>
+            <linearGradient id="fog-depth" x2="0" y2="1">
+              <stop offset=".2" class="fog-color" stop-opacity="0"/>
+              <stop offset=".48" class="fog-color" stop-opacity=".7"/>
+              <stop offset=".67" class="fog-color" stop-opacity=".58"/>
+              <stop offset=".86" class="fog-color" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="fog-wisp">
+              <stop class="fog-color" stop-opacity=".49"/>
+              <stop offset=".48" class="fog-color" stop-opacity=".24"/>
+              <stop offset="1" class="fog-color" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="headlight-glow">
+              <stop stop-color="#fff3c6" stop-opacity=".95"/>
+              <stop offset=".46" stop-color="#f9dfa0" stop-opacity=".54"/>
+              <stop offset="1" stop-color="#f9dfa0" stop-opacity="0"/>
+            </linearGradient>
           </defs>
           <rect class="sky" width="1200" height="420"/>
           <g class="stars" fill="#f3ebcf">
@@ -70,10 +86,7 @@
             <use href="#hills-near"/>
             <use href="#hills-near" x="1200"/>
           </g>
-          <g id="platforms">
-            <use id="platform-current" href="#hills-station"/>
-            <use id="platform-next" href="#hills-station"/>
-          </g>
+          <rect class="fog-depth" width="1200" height="420" fill="url(#fog-depth)"/>
           <g class="ground">
             <use id="rail-base" href="#hills-rail"/>
             <g id="rail-details">
@@ -81,17 +94,21 @@
               <use href="#hills-front" x="1200"/>
             </g>
           </g>
+          <g id="platforms">
+            <use id="platform-current" href="#hills-station"/>
+            <use id="platform-next" href="#hills-station"/>
+          </g>
           <use id="rail-top" href="#rails"/>
           <g id="train-position">
             <g id="train-suspension">
-              <path id="headlight-beam" class="headlight-beam" fill="#f6d98f"/>
+              <path id="headlight-beam" class="headlight-beam" fill="url(#headlight-glow)"/>
               <path class="steam-plume" d="M445 22Q438 14 419 13Q403 12 394 1Q385-10 363-9Q371-19 388-18Q408-18 417-4Q425 6 438 9Q450 12 453 22Z"/>
               <use id="train" href="#ice-3"/>
             </g>
           </g>
-          <g class="fog" fill="#e6eeeb">
-            <path d="M0 227Q158 197 342 219T752 218T1200 209V274Q997 251 798 272T374 260T0 275Z"/>
-            <path d="M0 315Q202 298 379 323T803 310T1200 320V373H0Z" opacity=".52"/>
+          <g class="fog-wisps" fill="url(#fog-wisp)">
+            <ellipse class="fog-drift" cx="215" cy="312" rx="458" ry="67"/>
+            <ellipse class="fog-drift fog-drift-late" cx="881" cy="349" rx="533" ry="54"/>
           </g>
           <rect class="rain weather-particles" x="-230" y="-220" width="1730" height="860" fill="url(#rain-pattern)"/>
           <rect class="snow weather-particles" x="-230" y="-220" width="1730" height="860" fill="url(#snow-pattern)"/>
