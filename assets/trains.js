@@ -110,17 +110,22 @@ document.getElementById("trains-art").insertAdjacentHTML("beforeend", `
     <ellipse cx="125" cy="69" rx="2.5" ry="2" class="train-lamp"/>
 </g>
 
+<g id="steam-coach-door">
+  <rect y="52" width="14" height="32" rx="2" fill="#244a43"/>
+  <rect x="3.5" y="55" width="7" height="13" rx="1.4" class="train-window"/>
+  <rect x="10" y="70" width="2" height="1.5" rx=".6" fill="#d4b67d"/>
+</g>
 <g id="steam-coach">
   <rect y="46" width="111" height="40" rx="4" fill="#315b51"/>
   <path d="M0 51Q0 43 8 43H103Q111 43 111 51Z" fill="#394d4a"/>
+  <use href="#steam-coach-door" x="5"/>
+  <use href="#steam-coach-door" x="92"/>
   <path d="M0 73H111V75H0Z" fill="#c4a76b"/>
   <g class="train-window">
-    <rect x="8" y="55" width="9" height="13" rx="2"/>
     <rect x="23" y="55" width="11" height="13" rx="2"/>
     <rect x="40" y="55" width="11" height="13" rx="2"/>
     <rect x="57" y="55" width="11" height="13" rx="2"/>
     <rect x="74" y="55" width="11" height="13" rx="2"/>
-    <rect x="94" y="55" width="9" height="13" rx="2"/>
   </g>
 </g>
 <g id="driving-wheel">

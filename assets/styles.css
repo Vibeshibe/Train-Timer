@@ -346,9 +346,23 @@ h2 { font-size: 1.14rem; font-weight: 730; letter-spacing: -.03em; }
 .scene[data-weather="rain"] .headlight-beam { opacity: .42; }
 .scene[data-time="night"] .headlight-beam { opacity: .61; }
 .scene[data-time="night"] #train { filter: brightness(.85); }
-.steam-plume { display: none; fill: #f0efde; opacity: .72; }
-.scene[data-train="steam-train"] .steam-plume { display: block; }
-.scene[data-time="night"] .steam-plume { fill: #83969c; opacity: .55; }
+.steam-smoke { display: none; fill: #f4f1e3; }
+.scene[data-train="steam-train"] .steam-smoke { display: inline; }
+.scene[data-time="night"] .steam-smoke { fill: #a6b2b5; opacity: .75; }
+.steam-puff {
+  opacity: 0;
+  transform-origin: 0 0;
+  animation: steam-rise 4s ease-out infinite;
+}
+.steam-puff:nth-child(2) { animation-delay: -1s; }
+.steam-puff:nth-child(3) { animation-delay: -2s; }
+.steam-puff:nth-child(4) { animation-delay: -3s; }
+@keyframes steam-rise {
+  0% { opacity: 0; transform: translate(0, -1px) scale(.6); }
+  12% { opacity: .82; }
+  48% { opacity: .55; }
+  100% { opacity: 0; transform: translate(-72px, -42px) scale(2.35); }
+}
 .weather-particles { display: none; pointer-events: none; }
 .scene[data-weather="rain"] .rain { display: block; opacity: .62; animation: rainfall .29s linear infinite; }
 .scene[data-weather="snow"] .snow { display: block; opacity: .86; animation: snowfall 5s linear infinite; }
@@ -574,17 +588,17 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .near { fill: var(--near, #729a78); }
 .ground { fill: var(--ground, #5d806c); }
 .shade { fill: var(--shade, #40635a); }
-.tree { fill: var(--tree, #537c65); }
-.tree-shadow { fill: var(--tree-shadow, #426c57); }
+.tree { fill: var(--local-leaves, var(--tree, #537c65)); }
+.tree-shadow { fill: var(--local-shadow, var(--tree-shadow, #426c57)); }
 .conifer-leaves { fill: var(--conifer-leaves, var(--tree, #426d61)); }
 .conifer-shadow { fill: var(--conifer-shadow, var(--tree-shadow, #3b6259)); }
 .larch {
-  --conifer-leaves: var(--tree);
-  --conifer-shadow: var(--tree-shadow);
+  --conifer-leaves: var(--local-leaves, var(--tree));
+  --conifer-shadow: var(--local-shadow, var(--tree-shadow));
 }
-.scene[data-season="autumn"] .amber-leaves {
-  --tree: var(--amber-leaves);
-  --tree-shadow: var(--amber-shadow);
+.amber-leaves {
+  --local-leaves: var(--amber-leaves, var(--tree));
+  --local-shadow: var(--amber-shadow, var(--tree-shadow));
 }
 .tree-trunk { fill: var(--shade, #4e685e); }
 .field-light { fill: var(--field-light, #a2b68a); }

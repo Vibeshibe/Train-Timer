@@ -105,6 +105,7 @@ document.getElementById("landscapes-art").insertAdjacentHTML("beforeend", `
     <use href="#oak" transform="translate(119 284) scale(.59)"/>
     <use href="#oak" transform="translate(153 280) scale(.44)" class="amber-leaves"/>
     <use href="#oak" transform="translate(348 279) scale(.46)" class="amber-leaves"/>
+    <use href="#oak" transform="translate(658 269) scale(.55)" class="amber-leaves"/>
     <use href="#oak" transform="translate(830 278) scale(.54)"/>
     <use href="#oak" transform="translate(965 299) scale(.47)"/>
     <use href="#oak" transform="translate(1010 302) scale(.66)" class="amber-leaves"/>
@@ -153,6 +154,7 @@ document.getElementById("landscapes-art").insertAdjacentHTML("beforeend", `
              C1007 305 921 294 797 286C686 279 654 303 537 307C422 310 384 284 306 279C199 272 143 294 0 297Z" class="water"/>
     <use href="#pine-grove" transform="translate(93 292) scale(.9)"/>
     <use href="#pine-grove" transform="translate(143 285) scale(.7)"/>
+    <use href="#pine-grove" transform="translate(647 280) scale(.59)"/>
     <use href="#pine-grove" transform="translate(980 303) scale(.94)"/>
     <use href="#pine-grove" transform="translate(1044 304) scale(1.03)"/>
   </g>
