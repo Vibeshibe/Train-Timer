@@ -52,18 +52,24 @@ document.getElementById("trains-art").insertAdjacentHTML("beforeend", `
   </g>
 </g>
 
+<g id="electric-coach-door">
+  <rect y="54" width="14" height="30" rx="2" fill="#ddc296"/>
+  <path d="M0 73H14V82Q14 84 12 84H2Q0 84 0 82Z" fill="#284c67"/>
+  <rect x="3.5" y="57" width="7" height="12" rx="1.5" class="train-window"/>
+  <rect x="10" y="70.5" width="2" height="1.5" rx=".6" fill="#887960"/>
+</g>
 <g id="electric-coach">
   <rect y="48" width="126" height="38" rx="4" fill="#f2ddaf"/>
   <path d="M0 53Q0 47 7 46H119Q126 47 126 53Z" fill="#46545a"/>
   <path d="M0 73H126V82Q126 86 122 86H4Q0 86 0 82Z" fill="#315c79"/>
+  <use href="#electric-coach-door" x="4"/>
+  <use href="#electric-coach-door" x="108"/>
   <g class="train-window">
-    <rect x="8" y="57" width="7" height="13" rx="1"/>
     <rect x="22" y="57" width="11" height="11" rx="1"/>
     <rect x="39" y="57" width="11" height="11" rx="1"/>
     <rect x="56" y="57" width="11" height="11" rx="1"/>
     <rect x="73" y="57" width="11" height="11" rx="1"/>
     <rect x="90" y="57" width="11" height="11" rx="1"/>
-    <rect x="111" y="57" width="7" height="13" rx="1"/>
   </g>
 </g>
 <g id="electric-coach-gear">

@@ -150,6 +150,8 @@ h2 { font-size: 1.14rem; font-weight: 730; letter-spacing: -.03em; }
   --ridge: #9eb9c5;
   --middle: #a5b8c2;
   --shade: #718890;
+  --mast-frame: #829aa8;
+  --mast-marker: #a29597;
   --station-wall: #dad2c3;
   --bridge-face: #a77a66;
   --bridge-shadow: #886655;
@@ -173,8 +175,12 @@ h2 { font-size: 1.14rem; font-weight: 730; letter-spacing: -.03em; }
   --shade: #697653;
   --field-light: #c5bb8c;
   --field-warm: #d9b17d;
-  --tree: #887c57;
-  --tree-shadow: #696f51;
+  --tree: #b87845;
+  --tree-shadow: #965939;
+  --amber-leaves: #d7a450;
+  --amber-shadow: #b37b3c;
+  --conifer-leaves: #527065;
+  --conifer-shadow: #405d53;
 }
 
 .scene[data-season="winter"]:where(:not([data-landscape="city"])) {
@@ -261,6 +267,25 @@ h2 { font-size: 1.14rem; font-weight: 730; letter-spacing: -.03em; }
   --fog-color: #5a7384;
 }
 
+.scene[data-landscape="city"][data-time="dusk"] {
+  --mast-frame: #737f8f;
+  --mast-marker: #90838b;
+}
+
+.scene[data-landscape="city"][data-time="night"] {
+  --mast-frame: #536e7d;
+  --mast-marker: #746873;
+}
+
+.scene[data-time="dusk"][data-season="autumn"]:where(:not([data-landscape="city"])) {
+  --tree: #a06d53;
+  --tree-shadow: #7f594d;
+  --amber-leaves: #b18c5e;
+  --amber-shadow: #926d4e;
+  --conifer-leaves: #596b65;
+  --conifer-shadow: #495d5b;
+}
+
 .scene[data-time="night"][data-season="winter"] {
   --middle: #536c78;
   --near: #657e85;
@@ -282,6 +307,12 @@ h2 { font-size: 1.14rem; font-weight: 730; letter-spacing: -.03em; }
   --ground: #494f4b;
   --field-light: #687367;
   --field-warm: #877b5e;
+  --tree: #795a53;
+  --tree-shadow: #61494a;
+  --amber-leaves: #907354;
+  --amber-shadow: #715c4d;
+  --conifer-leaves: #3e5555;
+  --conifer-shadow: #334c50;
 }
 
 .scene[data-time="night"], .scene[data-weather="rain"] {
@@ -545,6 +576,16 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .shade { fill: var(--shade, #40635a); }
 .tree { fill: var(--tree, #537c65); }
 .tree-shadow { fill: var(--tree-shadow, #426c57); }
+.conifer-leaves { fill: var(--conifer-leaves, var(--tree, #426d61)); }
+.conifer-shadow { fill: var(--conifer-shadow, var(--tree-shadow, #3b6259)); }
+.larch {
+  --conifer-leaves: var(--tree);
+  --conifer-shadow: var(--tree-shadow);
+}
+.scene[data-season="autumn"] .amber-leaves {
+  --tree: var(--amber-leaves);
+  --tree-shadow: var(--amber-shadow);
+}
 .tree-trunk { fill: var(--shade, #4e685e); }
 .field-light { fill: var(--field-light, #a2b68a); }
 .field-warm { fill: var(--field-warm, #c0bc87); }
@@ -553,7 +594,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .rock { fill: var(--rock, #849c98); }
 .turbine { fill: var(--structure, #eef0dc); }
 .turbine-nacelle { fill: var(--turbine-nacelle, #d9e3db); }
-.mast-frame { fill: var(--shade, #52756e); }
+.mast-frame { fill: var(--mast-frame, var(--shade, #52756e)); }
 .mast-marker { fill: var(--mast-marker, #a78372); }
 .turbine-rotor {
   transform-origin: 0 0;
@@ -584,7 +625,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .bridge-detail { fill: var(--bridge-detail, #98735f); }
 .bridge-cap { fill: var(--bridge-cap, #c0aaa0); }
 .distance, .ridge, .middle, .near, .ground, .shade, .field-light, .field-warm,
-.tree, .tree-shadow, .snowcap, .water, .turbine, .station-wall, .station-roof,
+.tree, .tree-shadow, .conifer-leaves, .conifer-shadow, .snowcap, .water, .turbine, .station-wall, .station-roof,
 .station-glass, .station-platform, .platform-edge, .station-light, .track-bed,
 .track-dark, .track-top, .street, .street-wall, .street-roof, .city-glass,
 .bridge-face, .bridge-shadow, .bridge-detail, .bridge-cap { transition: fill 1.2s ease; }

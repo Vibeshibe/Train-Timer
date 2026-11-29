@@ -33,15 +33,15 @@ document.getElementById("landscapes-art").insertAdjacentHTML("beforeend", `
   <g id="pine">
     <path d="M-1.5-19H1.5V0H-1.5Z" class="tree-trunk"/>
     <path d="M0-61L9-39L6-40L16-24L11-25L23-7L9-10L0-8L-9-10L-21-7L-10-25
-             L-15-24L-6-40L-9-39Z" class="tree"/>
-    <path d="M0-61L9-39L6-40L16-24L11-25L23-7L9-10L0-8L5-16L-1-27L3-32Z" class="tree-shadow"/>
+             L-15-24L-6-40L-9-39Z" class="conifer-leaves"/>
+    <path d="M0-61L9-39L6-40L16-24L11-25L23-7L9-10L0-8L5-16L-1-27L3-32Z" class="conifer-shadow"/>
   </g>
   <g id="pine-grove">
     <use href="#pine" transform="translate(0 0) scale(.66)"/>
-    <use href="#pine" transform="translate(15 -1) scale(.86)"/>
-    <use href="#pine" transform="translate(32 2) scale(.73)"/>
+    <use href="#pine" transform="translate(15 -1) scale(.86)" class="larch amber-leaves"/>
+    <use href="#pine" transform="translate(32 2) scale(.73)" class="larch"/>
     <use href="#pine" transform="translate(47 1) scale(.62)"/>
-    <use href="#pine" transform="translate(59 0) scale(.76)"/>
+    <use href="#pine" transform="translate(59 0) scale(.76)" class="larch amber-leaves"/>
     <use href="#pine" transform="translate(74 3) scale(.55)"/>
   </g>
   <g id="farmhouse">
@@ -89,11 +89,11 @@ document.getElementById("landscapes-art").insertAdjacentHTML("beforeend", `
     <path d="M97 265C149 264 172 242 228 237C260 234 294 231 345 237
              C290 239 260 237 225 242C172 249 160 269 97 269Z" class="tree"/>
     <use href="#oak" transform="translate(235 241) scale(.31)"/>
-    <use href="#oak" transform="translate(263 239) scale(.39)"/>
+    <use href="#oak" transform="translate(263 239) scale(.39)" class="amber-leaves"/>
     <use href="#oak" transform="translate(278 239) scale(.26)"/>
     <use href="#farmhouse" transform="translate(749 239) scale(.62)"/>
     <use href="#farmhouse" transform="translate(778 242) scale(.42)"/>
-    <use href="#oak" transform="translate(708 244) scale(.4)"/>
+    <use href="#oak" transform="translate(708 244) scale(.4)" class="amber-leaves"/>
   </g>
   <g id="hills-near">
     <path d="M0 281C108 275 168 253 259 255C364 256 415 285 531 280S677 251 775 257
@@ -103,9 +103,11 @@ document.getElementById("landscapes-art").insertAdjacentHTML("beforeend", `
     <path d="M853 270C926 281 971 296 1040 299C1099 302 1148 295 1200 292V297
              C1141 303 1092 308 1037 305C966 301 919 285 853 270Z" class="tree"/>
     <use href="#oak" transform="translate(119 284) scale(.59)"/>
-    <use href="#oak" transform="translate(153 280) scale(.44)"/>
+    <use href="#oak" transform="translate(153 280) scale(.44)" class="amber-leaves"/>
+    <use href="#oak" transform="translate(348 279) scale(.46)" class="amber-leaves"/>
+    <use href="#oak" transform="translate(830 278) scale(.54)"/>
     <use href="#oak" transform="translate(965 299) scale(.47)"/>
-    <use href="#oak" transform="translate(1010 302) scale(.66)"/>
+    <use href="#oak" transform="translate(1010 302) scale(.66)" class="amber-leaves"/>
   </g>
   <g id="hills-station">
     <use href="#platform"/>
