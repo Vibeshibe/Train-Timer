@@ -9,10 +9,12 @@
 - Reloading the page restores the current timer, phase, and route position.
 - Optional station chimes and rolling train sounds, with independent mute controls.
 - App installation and offline support for the hosted timer.
+- An MIT license for the app code, original SVG artwork, and sound generator.
 
 ### Changed
 
 - The scene menu uses generic train names.
+- Rolling train sounds fade in during acceleration and fade out during braking.
 
 ## 0.1.0
 

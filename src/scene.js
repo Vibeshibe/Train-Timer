@@ -18,7 +18,7 @@ function timeOfDay(lighting, progress) {
 
 function travelAlongLeg(progress, durationMs) {
   // Integrating the acceleration curve keeps position and speed continuous across each ramp.
-  const ramp = Math.min(.22, 9_000 / durationMs);
+  const ramp = journeyRampMs(durationMs) / durationMs;
   const distance = Math.max(1380, durationMs * .046);
   const maxSpeed = distance / (1 - ramp);
   const speedAt = (ratio) => ratio ** 2 * (3 - 2 * ratio);

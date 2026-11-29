@@ -1,3 +1,7 @@
+function journeyRampMs(durationMs) {
+  return Math.min(durationMs * .22, 9_000);
+}
+
 function buildSchedule({ mode, workSeconds, breakSeconds, rounds }) {
   const phases = [];
   let totalMs = 0;

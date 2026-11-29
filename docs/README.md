@@ -24,7 +24,7 @@ The distant skyline stays fixed as the nearer terrain and track move at differen
 
 ## Sound
 
-In **Scene**, turn on **Station chimes** for arrivals and departures or **Train sounds** for the rolling sound during travel. Both start muted, and the browser remembers each choice. After a refresh, interact with the page to let the browser resume audio.
+In **Scene**, turn on **Station chimes** for arrivals and departures or **Train sounds** for the rolling sound during travel. The rolling sound fades in as the train accelerates and fades out as it brakes. Both sounds start muted, and the browser remembers each choice. After a refresh, interact with the page to let the browser resume audio.
 
 ## Install and use offline
 

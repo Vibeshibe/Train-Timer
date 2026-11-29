@@ -8,7 +8,9 @@ const rollingProfiles = {
 class JourneySounds {
   constructor() {
     this.preferences = { station: false, train: false };
-    this.movingTrain = null;
+    this.rollingTrain = null;
+    this.rollingPhase = null;
+    this.rollingStart = 0;
     this.context = null;
   }
 
@@ -30,6 +32,9 @@ class JourneySounds {
         this.trainOutput.gain.value = 0;
         this.stationOutput.connect(this.context.destination);
         this.trainOutput.connect(this.context.destination);
+        this.context.addEventListener("statechange", () => {
+          if (this.context.state === "running") this.updateRollingOutput();
+        });
         this.updateOutputs();
       }
       if (this.context.state !== "running") this.context.resume().catch(() => {});
@@ -61,23 +66,55 @@ class JourneySounds {
   }
 
   updateOutputs() {
-    if (!this.stationOutput || !this.trainOutput) return;
-    const time = this.context.currentTime;
-    this.stationOutput.gain.setTargetAtTime(this.preferences.station ? .5 : 0, time, .025);
-
-    const profile = this.preferences.train && rollingProfiles[this.movingTrain];
-    if (profile) {
-      if (!this.rollingSource) this.makeRollingSource();
-      this.rollingSource.playbackRate.setTargetAtTime(profile.rate, time, .08);
-      this.rollingFilter.frequency.setTargetAtTime(profile.cutoff, time, .08);
-    }
-    this.trainOutput.gain.setTargetAtTime(profile ? profile.gain : 0, time, .08);
+    if (!this.stationOutput) return;
+    this.stationOutput.gain.setTargetAtTime(this.preferences.station ? .5 : 0, this.context.currentTime, .025);
+    this.updateRollingOutput();
   }
 
-  setMoving(train) {
-    if (this.movingTrain === train) return;
-    this.movingTrain = train;
-    this.updateOutputs();
+  updateRollingOutput() {
+    if (!this.trainOutput) return;
+    const time = this.context.currentTime;
+    const gain = this.trainOutput.gain;
+    const level = gain.value;
+    gain.cancelScheduledValues(time);
+    gain.setValueAtTime(level, time);
+
+    const fadeOut = () => gain.linearRampToValueAtTime(0, time + .08);
+    const phase = this.rollingPhase;
+    const profile = this.preferences.train && phase && rollingProfiles[this.rollingTrain];
+    if (!profile) {
+      fadeOut();
+      return;
+    }
+
+    const durationMs = phase.endMs - phase.startMs;
+    const elapsedMs = Math.max(0, Date.now() - this.rollingStart);
+    if (elapsedMs >= durationMs) {
+      fadeOut();
+      return;
+    }
+    if (!this.rollingSource) this.makeRollingSource();
+    this.rollingSource.playbackRate.setTargetAtTime(profile.rate, time, .08);
+    this.rollingFilter.frequency.setTargetAtTime(profile.cutoff, time, .08);
+
+    // Schedule both ends of the ride on the audio clock so the fades don't depend on animation frames.
+    const rampMs = journeyRampMs(durationMs);
+    const volumeAt = (position) => profile.gain * Math.min(1, position / rampMs, (durationMs - position) / rampMs);
+    const blendEnd = Math.min(durationMs, elapsedMs + 80);
+    const audioTimeAt = (position) => time + (position - elapsedMs) / 1000;
+    gain.linearRampToValueAtTime(volumeAt(blendEnd), audioTimeAt(blendEnd));
+    for (const position of [rampMs, durationMs - rampMs, durationMs]) {
+      if (position > blendEnd) gain.linearRampToValueAtTime(volumeAt(position), audioTimeAt(position));
+    }
+  }
+
+  setTravel(train, snapshot) {
+    const phase = snapshot.status === "running" && snapshot.phase.kind === "work" ? snapshot.phase : null;
+    if (this.rollingTrain === train && this.rollingPhase === phase) return;
+    this.rollingTrain = train;
+    this.rollingPhase = phase;
+    this.rollingStart = Date.now() - snapshot.phaseElapsedMs;
+    this.updateRollingOutput();
   }
 
   chime(cue) {
